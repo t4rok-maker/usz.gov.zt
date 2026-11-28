@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USZ — Державний портал Сполучених Штатів Житомира</title>
+<style>
+:root{--bg:#15151a;--panel:#1f1f27;--text:#ececf1;--muted:#a0a0b0;--accent:#ff7a1a;--line:#34343f;--fs:16px;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-t="light"]{--bg:#f2f6fb;--panel:#fff;--text:#12233d;--muted:#52627a;--accent:#1c5bd6;--line:#c9d6e8}
+:root[data-t="red"]{--bg:#120c0c;--panel:#201414;--text:#f3e9e9;--muted:#b09a9a;--accent:#e01f2d;--line:#3e2323}
+:root[data-t="flag"]{--bg:#0a2a6b;--panel:#123a8c;--text:#fff;--muted:#cfdcff;--accent:#ffd500;--line:#2f56b3}
+:root[data-t="forest"]{--bg:#08140f;--panel:#10241a;--text:#e3f4ea;--muted:#8fb5a0;--accent:#2ee59d;--line:#1e4030}
+html{font-size:var(--fs);scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;padding-top:calc(.6rem + env(safe-area-inset-top,0px));flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border:2px solid var(--accent);display:grid;place-items:center;font-weight:900;font-size:1.6rem;color:var(--accent);clip-path:polygon(50% 0,100% 20%,100% 80%,50% 100%,0 80%,0 20%)}
+nav{display:flex;gap:.9rem;flex-wrap:wrap;flex:1;overflow-x:auto}
+nav a{color:var(--text);text-decoration:none;font-size:.9rem;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+button,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--accent);border-radius:12px;padding:.45rem .9rem;cursor:pointer}
+button:hover{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1050px;margin:0 auto;padding:1rem}
+section{padding:2rem 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:900;letter-spacing:-.025em;line-height:1.02;margin:.2rem 0 .6rem;text-shadow:0 3px 0 var(--accent)}
+h2{font-size:1.5rem;margin:0 0 1rem;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:18px;padding:1.1rem}
+.big{font-size:1.8rem;font-weight:800}
+.small{color:var(--muted);font-size:.85rem}
+.up{color:#2ecc71}
+.down{color:#ff4d4d}
+.av{width:4rem;height:4rem;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:1.5rem;margin-bottom:.5rem}
+.btn{display:inline-block;border-radius:999px;margin:.3rem .3rem 0 0;padding:.35rem .7rem;border:1px solid var(--accent);color:var(--text);text-decoration:none;font-size:.85rem}
+.btn:hover{background:var(--accent);color:var(--bg)}
+ol.rank{list-style:none;padding:0;margin:0;counter-reset:r;display:grid;gap:.6rem}
+ol.rank li{counter-increment:r;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem .75rem 3.4rem}
+ol.rank li::before{content:counter(r);position:absolute;left:.8rem;top:50%;transform:translateY(-50%);width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:800}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:.6rem}
+summary{padding:.7rem 1rem;cursor:pointer;font-weight:700}
+details .body{padding:0 1rem 1rem}
+details ol{margin:0;padding-left:1.3rem}
+.hero{padding:2.5rem 0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:50;padding:1rem}
+.overlay.on{display:grid}
+.modal{background:var(--panel);border:2px solid var(--accent);border-radius:20px;padding:1.4rem;max-width:420px;width:100%}
+.modal label{display:block;margin:.8rem 0 .3rem;font-weight:700}
+footer{background:var(--panel);border-top:2px solid var(--accent);padding:1.5rem 1rem;text-align:center;font-size:.9rem}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Ж</div>
+ <strong>USZ</strong>
+ <nav>
+  <a href="#economy" data-i18n="nav_eco">Економіка</a>
+  <a href="#leaders" data-i18n="nav_lead">Лідери</a>
+  <a href="#ratings" data-i18n="nav_rate">Рейтинги</a>
+  <a href="#law" data-i18n="nav_law">Законодавство</a>
+  <a href="#events" data-i18n="nav_ev">Афіша</a>
+  <a href="#cities" data-i18n="nav_city">Міста-побратими</a>
+  <a href="#fame" data-i18n="nav_fame">Зал слави</a>
+ </nav>
+ <button id="openSettings" data-i18n="settings">Налаштування</button>
+</header>
+
+<main>
+<div class="hero">
+ <h1 data-i18n="title">Сполучені Штати Житомира</h1>
+ <p data-i18n="subtitle">Офіційний державний портал СШЖ (USZ)</p>
+</div>
+
+<section id="economy">
+ <h2 data-i18n="nav_eco">Економіка</h2>
+ <div class="grid">
+  <div class="card"><div class="small" data-i18n="budget">Бюджет держави</div><div class="big"><span id="budget"></span> <span id="budgetArrow"></span></div><div class="small" data-i18n="trln_usz">трлн Ж.$</div></div>
+  <div class="card"><div class="small">USD</div><div class="big" id="usd"></div><div class="small" id="rateUsd"></div></div>
+  <div class="card"><div class="small">UAH</div><div class="big" id="uah"></div><div class="small" id="rateUah"></div></div>
+  <div class="card"><div class="small">EUR</div><div class="big" id="eur"></div><div class="small" id="rateEur"></div></div>
+  <div class="card"><div class="small" data-i18n="pop">Населення</div><div class="big"><span id="pop"></span> <span id="popArrow"></span></div></div>
+ </div>
+</section>
+
+<section id="leaders">
+ <h2 data-i18n="nav_lead">Лідери СШЖ</h2>
+ <div class="grid" id="leadersGrid"></div>
+</section>
+
+<section id="ratings">
+ <h2 data-i18n="nav_rate">Рейтинги</h2>
+ <div class="grid">
+  <div><h3 data-i18n="jobs">Топ-10 професій за зарплатою</h3><ol class="rank" id="jobs"></ol></div>
+  <div><h3 data-i18n="schools">Топ-10 навчальних закладів</h3><ol class="rank" id="schools"></ol></div>
+ </div>
+</section>
+
+<section id="law">
+ <h2 data-i18n="nav_law">Конституція та законодавство</h2>
+ <div id="laws"></div>
+</section>
+
+<section id="events">
+ <h2 data-i18n="nav_ev">Календар заходів</h2>
+ <button id="refreshEvents" data-i18n="refresh">Оновити афішу</button>
+ <div class="grid" id="eventsGrid" style="margin-top:1rem"></div>
+</section>
+
+<section id="cities">
+ <h2 data-i18n="nav_city">Міста-побратими</h2>
+ <div class="grid" id="citiesGrid"></div>
+</section>
+
+<section id="fame">
+ <h2 data-i18n="nav_fame">Зал слави 2026</h2>
+ <div class="grid" id="fameGrid"></div>
+</section>
+</main>
+
+<footer>
+ <p data-i18n="f_dev">Виконано: Міністерство Цифровізації СШЖ, ArVi (ідея та управління), Claude (розробка коду), Gemini (архітектура промпту), ChatGPT (аудит та виявлення недоліків)</p>
+ <p><a href="mailto:usz.sponsorship@gmail.com">usz.sponsorship@gmail.com</a> · <a href="mailto:usz.feedback@gmail.com">usz.feedback@gmail.com</a></p>
+ <p data-i18n="f_copy">© 2026–2030 Офіційний державний портал Сполучених Штатів Житомира (USZ). All rights reserved. Будь-яке копіювання без дозволу Міністерства Всього карається згідно зі ст. 14 Конституції СШЖ.</p>
+</footer>
+
+<div class="overlay" id="settings">
+ <div class="modal" role="dialog" aria-modal="true">
+  <h3 data-i18n="settings">Налаштування</h3>
+  <label for="fsSel" data-i18n="fontsize">Розмір тексту</label>
+  <select id="fsSel">
+   <option value="14px" data-i18n="fs_s">Малий</option>
+   <option value="16px" selected data-i18n="fs_m">Стандартний</option>
+   <option value="19px" data-i18n="fs_l">Великий</option>
+  </select>
+  <label for="themeSel" data-i18n="theme">Тема</label>
+  <select id="themeSel">
+   <option value="" data-i18n="th0">Стандартна (чорно-помаранчева)</option>
+   <option value="light" data-i18n="th1">Світла державна (біло-синя)</option>
+   <option value="red" data-i18n="th2">Революційна (чорно-червона)</option>
+   <option value="flag" data-i18n="th3">Патріотична (синьо-жовта)</option>
+   <option value="forest" data-i18n="th4">Кібер-полісся (смарагдова)</option>
+  </select>
+  <label for="langSel" data-i18n="language">Мова</label>
+  <select id="langSel">
+   <option value="uk">Українська</option>
+   <option value="es">Español</option>
+   <option value="en">English</option>
+   <option value="tr">Türkçe</option>
+   <option value="fr">Français</option>
+   <option value="de">Deutsch</option>
+   <option value="it">Italiano</option>
+   <option value="zh">中文</option>
+   <option value="ru">Русский</option>
+  </select>
+  <p><button id="closeSettings" data-i18n="close">Закрити</button></p>
+ </div>
+</div>
+
+<div class="overlay" id="ruConfirm">
+ <div class="modal">
+  <p id="ruText"></p>
+  <button id="ruYes" data-i18n="yes">Так</button>
+  <button id="ruNo" data-i18n="no">Ні</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const langNames = {
+  uk: "Українська",
+  es: "Español",
+  en: "English",
+  tr: "Türkçe",
+  fr: "Français",
+  de: "Deutsch",
+  it: "Italiano",
+  zh: "中文",
+  ru: "Русский"
+};
+
+const localeMap = {
+  uk: "uk-UA",
+  es: "es-ES",
+  en: "en-GB",
+  tr: "tr-TR",
+  fr: "fr-FR",
+  de: "de-DE",
+  it: "it-IT",
+  zh: "zh-CN",
+  ru: "ru-RU"
+};
+
+const uiDict = {
+  uk: {
+    nav_eco: "Економіка",
+    nav_lead: "Лідери",
+    nav_rate: "Рейтинги",
+    nav_law: "Законодавство",
+    nav_ev: "Афіша",
+    nav_city: "Міста-побратими",
+    nav_fame: "Зал слави",
+    settings: "Налаштування",
+    title: "Сполучені Штати Житомира",
+    subtitle: "Офіційний державний портал СШЖ (USZ)",
+    budget: "Бюджет держави",
+    trln_usz: "трлн Ж.$",
+    trln_short: "трлн",
+    pop: "Населення",
+    jobs: "Топ-10 професій за зарплатою",
+    schools: "Топ-10 навчальних закладів",
+    refresh: "Оновити афішу",
+    fontsize: "Розмір тексту",
+    theme: "Тема",
+    language: "Мова",
+    close: "Закрити",
+    fs_s: "Малий",
+    fs_m: "Стандартний",
+    fs_l: "Великий",
+    th0: "Стандартна (чорно-помаранчева)",
+    th1: "Світла державна (біло-синя)",
+    th2: "Революційна (чорно-червона)",
+    th3: "Патріотична (синьо-жовта)",
+    th4: "Кібер-полісся (смарагдова)",
+    ru_q: "Ви впевнені, що хочете змінити мову з {from} на рускій?",
+    yes: "Так",
+    no: "Ні",
+    agreement: "Угода",
+    rating: "рейтинг",
+    points: "балів",
+    perMonth: "/міс",
+    f_dev: "Виконано: Міністерство Цифровізації СШЖ, ArVi (ідея та управління), Claude (розробка коду), Gemini (архітектура промпту), ChatGPT (аудит та виявлення недоліків)",
+    f_copy: "© 2026–2030 Офіційний державний портал Сполучених Штатів Житомира (USZ). All rights reserved. Будь-яке копіювання без дозволу Міністерства Всього карається згідно зі ст. 14 Конституції СШЖ."
+  },
+  en: {
+    nav_eco: "Economy",
+    nav_lead: "Leaders",
+    nav_rate: "Rankings",
+    nav_law: "Legislation",
+    nav_ev: "Events",
+    nav_city: "Sister cities",
+    nav_fame: "Hall of Fame",
+    settings: "Settings",
+    title: "United States of Zhitomir",
+    subtitle: "Official state portal of the USZ",
+    budget: "State budget",
+    trln_usz: "trln Z.$",
+    trln_short: "trln",
+    pop: "Population",
+    jobs: "Top 10 best-paid professions",
+    schools: "Top 10 educational institutions",
+    refresh: "Refresh events",
+    fontsize: "Text size",
+    theme: "Theme",
+    language: "Language",
+    close: "Close",
+    fs_s: "Small",
+    fs_m: "Standard",
+    fs_l: "Large",
+    th0: "Standard (black and orange)",
+    th1: "Light state (white and blue)",
+    th2: "Revolutionary (black and red)",
+    th3: "Patriotic (blue and yellow)",
+    th4: "Cyber-Polissia (emerald)",
+    ru_q: "Are you sure you want to change the language from {from} to Russian?",
+    yes: "Yes",
+    no: "No",
+    agreement: "Agreement",
+    rating: "rating",
+    points: "points",
+    perMonth: "/mo",
+    f_dev: "Made by: USZ Ministry of Digitalization, ArVi (idea and management), Claude (code development), Gemini (prompt architecture), ChatGPT (audit and flaw detection)",
+    f_copy: "© 2026–2030 Official State Portal of the United States of Zhitomir (USZ). All rights reserved. Any copying without permission of the Ministry of Everything is punishable under Article 14 of the USZ Constitution."
+  },
+  es: {
+    nav_eco: "Economía",
+    nav_lead: "Líderes",
+    nav_rate: "Rankings",
+    nav_law: "Legislación",
+    nav_ev: "Eventos",
+    nav_city: "Ciudades hermanas",
+    nav_fame: "Salón de la Fama",
+    settings: "Ajustes",
+    title: "Estados Unidos de Zhitomir",
+    subtitle: "Portal oficial del Estado de los Estados Unidos de Zhitomir (USZ)",
+    budget: "Presupuesto del Estado",
+    trln_usz: "billones Z.$",
+    trln_short: "billones",
+    pop: "Población",
+    jobs: "Top 10 de profesiones mejor pagadas",
+    schools: "Top 10 de instituciones educativas",
+    refresh: "Actualizar cartelera",
+    fontsize: "Tamaño del texto",
+    theme: "Tema",
+    language: "Idioma",
+    close: "Cerrar",
+    fs_s: "Pequeño",
+    fs_m: "Estándar",
+    fs_l: "Grande",
+    th0: "Estándar (negro y naranja)",
+    th1: "Estatal clara (blanco y azul)",
+    th2: "Revolucionaria (negro y rojo)",
+    th3: "Patriótica (azul y amarillo)",
+    th4: "Ciber-Polesia (esmeralda)",
+    ru_q: "¿Seguro que quieres cambiar el idioma de {from} a ruso?",
+    yes: "Sí",
+    no: "No",
+    agreement: "Acuerdo",
+    rating: "ranking",
+    points: "puntos",
+    perMonth: "/mes",
+    f_dev: "Realizado por: Ministerio de Digitalización de USZ, ArVi (idea y dirección), Claude (desarrollo del código), Gemini (arquitectura del prompt), ChatGPT (auditoría y detección de fallos)",
+    f_copy: "© 2026–2030 Portal oficial del Estado de los Estados Unidos de Zhitomir (USZ). Todos los derechos reservados. Cualquier copia sin permiso del Ministerio de Todo se castiga conforme al artículo 14 de la Constitución de USZ."
+  },
+  tr: {
+    nav_eco: "Ekonomi",
+    nav_lead: "Liderler",
+    nav_rate: "Sıralamalar",
+    nav_law: "Mevzuat",
+    nav_ev: "Etkinlikler",
+    nav_city: "Kardeş şehirler",
+    nav_fame: "Şöhret Salonu",
+    settings: "Ayarlar",
+    title: "Jitomir Birleşik Devletleri",
+    subtitle: "USZ resmi devlet portalı",
+    budget: "Devlet bütçesi",
+    trln_usz: "trilyon J.$",
+    trln_short: "trilyon",
+    pop: "Nüfus",
+    jobs: "En çok kazandıran 10 meslek",
+    schools: "En iyi 10 eğitim kurumu",
+    refresh: "Afişi yenile",
+    fontsize: "Yazı boyutu",
+    theme: "Tema",
+    language: "Dil",
+    close: "Kapat",
+    fs_s: "Küçük",
+    fs_m: "Standart",
+    fs_l: "Büyük",
+    th0: "Standart (siyah-turuncu)",
+    th1: "Açık devlet (beyaz-mavi)",
+    th2: "Devrimci (siyah-kırmızı)",
+    th3: "Vatansever (mavi-sarı)",
+    th4: "Siber-Polissya (zümrüt)",
+    ru_q: "Dili {from} dilinden Rusçaya değiştirmek istediğinizden emin misiniz?",
+    yes: "Evet",
+    no: "Hayır",
+    agreement: "Anlaşma",
+    rating: "sıralama",
+    points: "puan",
+    perMonth: "/ay",
+    f_dev: "Hazırlayanlar: USZ Dijitalleşme Bakanlığı, ArVi (fikir ve yönetim), Claude (kod geliştirme), Gemini (istem mimarisi), ChatGPT (denetim ve kusur tespiti)",
+    f_copy: "© 2026–2030 Jitomir Birleşik Devletleri (USZ) resmi devlet portalı. Tüm hakları saklıdır. Her Şey Bakanlığı'nın izni olmadan kopyalamak, USZ Anayasası'nın 14. maddesi uyarınca cezalandırılır."
+  },
+  fr: {
+    nav_eco: "Économie",
+    nav_lead: "Dirigeants",
+    nav_rate: "Classements",
+    nav_law: "Législation",
+    nav_ev: "Événements",
+    nav_city: "Villes jumelles",
+    nav_fame: "Panthéon",
+    settings: "Paramètres",
+    title: "États-Unis de Jytomyr",
+    subtitle: "Portail officiel de l'État des États-Unis de Jytomyr (USZ)",
+    budget: "Budget de l'État",
+    trln_usz: "mille milliards J.$",
+    trln_short: "mille mds",
+    pop: "Population",
+    jobs: "Top 10 des métiers les mieux payés",
+    schools: "Top 10 des établissements d'enseignement",
+    refresh: "Actualiser l'affiche",
+    fontsize: "Taille du texte",
+    theme: "Thème",
+    language: "Langue",
+    close: "Fermer",
+    fs_s: "Petit",
+    fs_m: "Standard",
+    fs_l: "Grand",
+    th0: "Standard (noir et orange)",
+    th1: "Étatique claire (blanc et bleu)",
+    th2: "Révolutionnaire (noir et rouge)",
+    th3: "Patriotique (bleu et jaune)",
+    th4: "Cyber-Polésie (émeraude)",
+    ru_q: "Voulez-vous vraiment changer la langue de {from} vers le russe ?",
+    yes: "Oui",
+    no: "Non",
+    agreement: "Accord",
+    rating: "classement",
+    points: "points",
+    perMonth: "/mois",
+    f_dev: "Réalisé par : Ministère de la Numérisation de l'USZ, ArVi (idée et direction), Claude (développement du code), Gemini (architecture du prompt), ChatGPT (audit et détection des défauts)",
+    f_copy: "© 2026–2030 Portail officiel de l'État des États-Unis de Jytomyr (USZ). Tous droits réservés. Toute copie sans l'autorisation du Ministère de Tout est punie conformément à l'article 14 de la Constitution de l'USZ."
+  },
+  de: {
+    nav_eco: "Wirtschaft",
+    nav_lead: "Führung",
+    nav_rate: "Ranglisten",
+    nav_law: "Gesetzgebung",
+    nav_ev: "Veranstaltungen",
+    nav_city: "Partnerstädte",
+    nav_fame: "Ruhmeshalle",
+    settings: "Einstellungen",
+    title: "Vereinigte Staaten von Schytomyr",
+    subtitle: "Offizielles Staatsportal der USZ",
+    budget: "Staatshaushalt",
+    trln_usz: "Bill. J.$",
+    trln_short: "Bill.",
+    pop: "Bevölkerung",
+    jobs: "Top 10 der bestbezahlten Berufe",
+    schools: "Top 10 der Bildungseinrichtungen",
+    refresh: "Programm aktualisieren",
+    fontsize: "Textgröße",
+    theme: "Design",
+    language: "Sprache",
+    close: "Schließen",
+    fs_s: "Klein",
+    fs_m: "Standard",
+    fs_l: "Groß",
+    th0: "Standard (schwarz-orange)",
+    th1: "Helles Staatsdesign (weiß-blau)",
+    th2: "Revolutionär (schwarz-rot)",
+    th3: "Patriotisch (blau-gelb)",
+    th4: "Cyber-Polessje (smaragdgrün)",
+    ru_q: "Möchten Sie die Sprache wirklich von {from} auf Russisch ändern?",
+    yes: "Ja",
+    no: "Nein",
+    agreement: "Abkommen",
+    rating: "Rang",
+    points: "Punkte",
+    perMonth: "/Monat",
+    f_dev: "Umgesetzt von: Ministerium für Digitalisierung der USZ, ArVi (Idee und Leitung), Claude (Code-Entwicklung), Gemini (Prompt-Architektur), ChatGPT (Audit und Fehlererkennung)",
+    f_copy: "© 2026–2030 Offizielles Staatsportal der Vereinigten Staaten von Schytomyr (USZ). Alle Rechte vorbehalten. Jedes Kopieren ohne Erlaubnis des Ministeriums für Alles wird gemäß Artikel 14 der USZ-Verfassung bestraft."
+  },
+  it: {
+    nav_eco: "Economia",
+    nav_lead: "Leader",
+    nav_rate: "Classifiche",
+    nav_law: "Legislazione",
+    nav_ev: "Eventi",
+    nav_city: "Città gemellate",
+    nav_fame: "Walk of Fame",
+    settings: "Impostazioni",
+    title: "Stati Uniti di Žytomyr",
+    subtitle: "Portale statale ufficiale degli Stati Uniti di Žytomyr (USZ)",
+    budget: "Bilancio dello Stato",
+    trln_usz: "bilioni J.$",
+    trln_short: "bilioni",
+    pop: "Popolazione",
+    jobs: "Top 10 delle professioni meglio pagate",
+    schools: "Top 10 degli istituti di istruzione",
+    refresh: "Aggiorna locandina",
+    fontsize: "Dimensione del testo",
+    theme: "Tema",
+    language: "Lingua",
+    close: "Chiudi",
+    fs_s: "Piccolo",
+    fs_m: "Standard",
+    fs_l: "Grande",
+    th0: "Standard (nero e arancione)",
+    th1: "Statale chiara (bianco e blu)",
+    th2: "Rivoluzionaria (nero e rosso)",
+    th3: "Patriottica (blu e giallo)",
+    th4: "Cyber-Polissia (smeraldo)",
+    ru_q: "Sei sicuro di voler cambiare la lingua da {from} a russo?",
+    yes: "Sì",
+    no: "No",
+    agreement: "Accordo",
+    rating: "classifica",
+    points: "punti",
+    perMonth: "/mese",
+    f_dev: "Realizzato da: Ministero della Digitalizzazione dell'USZ, ArVi (idea e gestione), Claude (sviluppo del codice), Gemini (architettura del prompt), ChatGPT (audit e individuazione dei difetti)",
+    f_copy: "© 2026–2030 Portale statale ufficiale degli Stati Uniti di Žytomyr (USZ). Tutti i diritti riservati. Qualsiasi copia senza il permesso del Ministero di Tutto è punita ai sensi dell'articolo 14 della Costituzione dell'USZ."
+  },
+  zh: {
+    nav_eco: "经济",
+    nav_lead: "领导人",
+    nav_rate: "排行榜",
+    nav_law: "法律",
+    nav_ev: "活动",
+    nav_city: "友好城市",
+    nav_fame: "名人堂",
+    settings: "设置",
+    title: "日托米尔合众国",
+    subtitle: "日托米尔合众国（USZ）官方门户",
+    budget: "国家预算",
+    trln_usz: "万亿 J.$",
+    trln_short: "万亿",
+    pop: "人口",
+    jobs: "薪资最高的十大职业",
+    schools: "十大最佳教育机构",
+    refresh: "刷新活动",
+    fontsize: "文字大小",
+    theme: "主题",
+    language: "语言",
+    close: "关闭",
+    fs_s: "小",
+    fs_m: "标准",
+    fs_l: "大",
+    th0: "标准（黑橙）",
+    th1: "明亮官方（白蓝）",
+    th2: "革命（黑红）",
+    th3: "爱国（蓝黄）",
+    th4: "赛博波利西亚（翡翠绿）",
+    ru_q: "您确定要将语言从{from}更改为俄语吗？",
+    yes: "是",
+    no: "否",
+    agreement: "协议",
+    rating: "排名",
+    points: "分",
+    perMonth: "/月",
+    f_dev: "制作：USZ数字化部、ArVi（创意与管理）、Claude（代码开发）、Gemini（提示架构）、ChatGPT（审核与缺陷检测）",
+    f_copy: "© 2026–2030 日托米尔合众国（USZ）官方国家门户。保留所有权利。未经万事部许可的任何复制，将依据USZ宪法第14条予以惩处。"
+  }
+};
+
+function makeLaws(langCode) {
+  const templates = {
+    uk: {
+      art: "Стаття",
+      titles: [
+        "Закон про недоторканність житомирських шкарпеток",
+        "Закон про стратегічний статус хмелю",
+        "Кодекс GeoGuesser-оборони",
+        "Закон про Житомирський метрополітен",
+        "Закон про державний кіберспорт",
+        "Закон про Гран-Прі Formula 1 Zhitomir",
+        "Закон про шахи та штучний інтелект",
+        "Закон про Фестиваль Житомирського Космосу",
+        "Закон про кулінарну гідність",
+        "Закон про Великий Турнір Полісся та свята",
+        "Закон про цифрову суверенність Полісся",
+        "Регламент полювання за координатами та тінями",
+        "Закон про нічну активність та поліський сон",
+        "Статут про міжпланетний експорт дерунів",
+        "Закон про державну навігацію без карт"
+      ],
+      subtitles: [
+        "Правовий режим, цілісність та обіг текстильного надбання",
+        "Державний резерв, оподаткування та контроль якості сировини",
+        "Географічна підготовка, режими чергування та точність пінів",
+        "Розвиток підземної мережі, тарифи та правила руху",
+        "Статус змагань, відбір збірних та підтримка гравців",
+        "Вимоги до міської траси, піт-лейну та призового фонду",
+        "Правила турнірів, допуск алгоритмів та рейтинг гравців",
+        "Аерокосмічні ініціативи, реєстри та безпека запусків",
+        "Збереження традицій, суддівство та конкурсні номінації",
+        "Календар подій, державні свята та порядок нагородження",
+        "Захист інфраструктури, дані громадян та стабільність сервісів",
+        "Аналіз фото, тіней, координат та перевірка локацій",
+        "Режим тиші, графік роботи та відновлення після змін",
+        "Правила перевезень, стандарти пакування та митні норми",
+        "Орієнтування на місцевості, покажчики та резервні маршрути"
+      ],
+      subs: [["Визначення та види шкарпеток", "Право власності на пару", "Заборона розлучення пар", "Державний реєстр шкарпеток", "Прання та зберігання", "Відповідальність за втрату однієї шкарпетки", "Свято шкарпеток"], ["Статус стратегічної сировини", "Державний резерв", "Оподаткування врожаю", "Контроль якості", "Сертифікація сортів", "Експортні квоти", "Дегустаційна комісія"], ["Структура сил оборони", "Підготовка розвідників", "Режим чергування", "Стандарти точності пінів", "Робота з панорамами", "Заборона підглядання підказок", "Нагороди за точність"], ["Будівництво ліній", "Назви станцій та схема", "Тарифи на проїзд", "Правила на ескалаторах", "Графік руху потягів", "Безпека пасажирів", "Культура підземки"], ["Статус кіберспорту", "Відбір збірних", "Гравці та контракти", "Тренування та режим", "Призовий фонд", "Чесна гра", "Підтримка ветеранів"], ["Міська траса", "Піт-лейн та обмеження швидкості", "Допуск команд", "Безпека гонки", "Призовий фонд", "Шини та паливо", "Церемонія нагородження"], ["Турнірні правила", "Допуск алгоритмів", "Рейтинг гравців", "Контроль часу", "Заборона підказок під час партії", "Суддівство", "Матчі людини проти ШІ"], ["Реєстр запусків", "Безпека ракет", "Стартові майданчики", "Космічні ініціативи", "Освіта для молоді", "Міжнародні гості", "Завершальний салют"], ["Збереження рецептів", "Суддівство", "Номінації конкурсу", "Якість інгредієнтів", "Атестація кухарів", "Порядок дегустації", "Святкові страви"], ["Календар турніру", "Державні свята", "Правила жеребкування", "Порядок нагородження", "Вихідні дні", "Церемонії відкриття", "Почесні гості"], ["Захист серверів", "Дані громадян", "Стабільність сервісів", "Резервне копіювання", "Кіберінциденти", "Доступ до мережі", "Цифрові ідентифікатори"], ["Аналіз фотографій", "Вимірювання тіней", "Робота з координатами", "Перевірка локацій", "Фіксація доказів", "Допустимі похибки", "Звітність розвідника"], ["Режим тиші", "Графік роботи", "Нічні зміни", "Відновлення після зміни", "Освітлення вулиць", "Нічні сервіси", "Поліський сон"], ["Рецептура та стандарти", "Пакування", "Митні норми", "Космічна логістика", "Термін придатності", "Експортні ліцензії", "Дегустація на орбіті"], ["Орієнтування на місцевості", "Покажчики", "Резервні маршрути", "Природні орієнтири", "Навчання навігації", "Заборона застарілих мап", "Допомога тим, хто заблукав"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.uk.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Частина ${a}.${i}: питання «${templates.uk.subs[a - 1][i - 1]}» регулюється порядком, установленим СШЖ.`
+    },
+    en: {
+      art: "Article",
+      titles: [
+        "Act on the Inviolability of Zhitomir Socks",
+        "Act on the Strategic Status of Hops",
+        "GeoGuesser Defense Code",
+        "Zhitomir Metro Act",
+        "State Esports Act",
+        "Formula 1 Zhitomir Grand Prix Act",
+        "Chess and Artificial Intelligence Act",
+        "Zhitomir Space Festival Act",
+        "Culinary Dignity Act",
+        "Great Polissia Tournament and Holidays Act",
+        "Polissia Digital Sovereignty Act",
+        "Coordinates and Solar Shadow Reconnaissance Code",
+        "Night Activity and Polissia Rest Act",
+        "Interplanetary Deruny Export Statute",
+        "State Navigation Without Maps Act"
+      ],
+      subtitles: [
+        "Legal regime, integrity, and circulation of textile heritage",
+        "State reserve, taxation, and quality control of raw hops",
+        "Geographic training, duty modes, and pin accuracy",
+        "Underground network growth, fares, and traffic rules",
+        "Competition status, roster selection, and player support",
+        "Street circuit rules, pit lane limits, and prize pool",
+        "Tournament rules, AI admission, and player ratings",
+        "Aerospace initiatives, registries, and launch safety",
+        "Heritage preservation, judging, and award categories",
+        "Event calendar, state holidays, and award procedure",
+        "Infrastructure protection, citizen data, and service stability",
+        "Photo, shadow, and coordinate analysis plus verification",
+        "Quiet hours, operating schedules, and post-shift rest",
+        "Transport rules, packaging standards, and customs norms",
+        "Terrain navigation, signposts, and backup routes"
+      ],
+      subs: [["Definition and types of socks", "Ownership of a pair", "Ban on separating pairs", "State register of socks", "Washing and storage", "Liability for losing a sock", "Sock Day"], ["Status as strategic raw material", "State reserve", "Taxation of the harvest", "Quality control", "Variety certification", "Export quotas", "Tasting commission"], ["Structure of the defense forces", "Scout training", "Duty rotation", "Pin accuracy standards", "Working with panoramas", "Ban on peeking at clues", "Awards for accuracy"], ["Line construction", "Station names and map", "Fares", "Escalator rules", "Train schedule", "Passenger safety", "Underground culture"], ["Esports status", "National team selection", "Players and contracts", "Training and routine", "Prize pool", "Fair play", "Veteran support"], ["City circuit", "Pit lane and speed limits", "Team admission", "Race safety", "Prize pool", "Tires and fuel", "Award ceremony"], ["Tournament rules", "Algorithm admission", "Player ratings", "Time control", "Ban on hints during a game", "Arbitration", "Human versus AI matches"], ["Launch register", "Rocket safety", "Launch sites", "Space initiatives", "Education for young people", "International guests", "Closing salute"], ["Preserving recipes", "Judging", "Competition categories", "Ingredient quality", "Chef certification", "Tasting procedure", "Festive dishes"], ["Tournament calendar", "State holidays", "Draw rules", "Award procedure", "Days off", "Opening ceremonies", "Guests of honor"], ["Server protection", "Citizen data", "Service stability", "Backups", "Cyber incidents", "Network access", "Digital identifiers"], ["Photo analysis", "Shadow measurement", "Working with coordinates", "Location verification", "Recording evidence", "Permitted error margins", "Scout reporting"], ["Quiet hours", "Working schedule", "Night shifts", "Recovery after a shift", "Street lighting", "Night services", "Polissia sleep"], ["Recipe and standards", "Packaging", "Customs rules", "Space logistics", "Shelf life", "Export licenses", "Tasting in orbit"], ["Terrain orientation", "Signposts", "Backup routes", "Natural landmarks", "Navigation training", "Ban on outdated maps", "Help for the lost"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.en.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Clause ${a}.${i}: matters of “${templates.en.subs[a - 1][i - 1]}” are governed by the procedure set by the USZ.`
+    },
+    es: {
+      art: "Artículo",
+      titles: [
+        "Ley de Inviolabilidad de los Calcetines de Zhitomir",
+        "Ley de Estatus Estratégico del Lúpulo",
+        "Código de Defensa GeoGuesser",
+        "Ley del Metro de Zhitomir",
+        "Ley de Deportes Electrónicos Estatales",
+        "Ley del Gran Premio de Fórmula 1 de Zhitomir",
+        "Ley de Ajedrez e Inteligencia Artificial",
+        "Ley del Festival Espacial de Zhitomir",
+        "Ley de Dignidad Culinaria",
+        "Ley del Gran Torneo de Polesia y Festivos",
+        "Ley de Soberanía Digital de Polesia",
+        "Código de Reconocimiento por Coordenadas y Sombras",
+        "Ley de Actividad Nocturna y Descanso de Polesia",
+        "Estatuto de Exportación Interplanetaria de Deruny",
+        "Ley de Navegación Estatal sin Mapas"
+      ],
+      subtitles: [
+        "Régimen legal, integridad y circulación del patrimonio textil",
+        "Reserva estatal, impuestos y control de calidad del lúpulo",
+        "Preparación geográfica, turnos de guardia y precisión de pines",
+        "Expansión del metro, tarifas y normas de circulación",
+        "Estatus competitivo, selección de equipos y apoyo a jugadores",
+        "Trazado urbano, límites en boxes y fondo de premios",
+        "Normas de torneos, admisión de IA y clasificación",
+        "Iniciativas aeroespaciales, registros y seguridad de lanzamientos",
+        "Conservación gastronómica, arbitraje y categorías del concurso",
+        "Calendario de eventos, festivos estatales y entrega de premios",
+        "Protección de infraestructuras, datos y estabilidad del servicio",
+        "Análisis de fotos, sombras y coordenadas con verificación",
+        "Horario de descanso, turnos de trabajo y recuperación",
+        "Normas de transporte, envasado y trámites aduaneros",
+        "Orientación en el terreno, señales y rutas alternativas"
+      ],
+      subs: [["Definición y tipos de calcetines", "Propiedad del par", "Prohibición de separar pares", "Registro estatal de calcetines", "Lavado y almacenamiento", "Responsabilidad por perder un calcetín", "Día del Calcetín"], ["Estatus de materia prima estratégica", "Reserva estatal", "Tributación de la cosecha", "Control de calidad", "Certificación de variedades", "Cuotas de exportación", "Comisión de cata"], ["Estructura de las fuerzas de defensa", "Formación de exploradores", "Rotación de guardias", "Normas de precisión de pines", "Trabajo con panoramas", "Prohibición de espiar pistas", "Premios a la precisión"], ["Construcción de líneas", "Nombres de estaciones y plano", "Tarifas", "Normas en escaleras mecánicas", "Horario de trenes", "Seguridad de los pasajeros", "Cultura del subsuelo"], ["Estatus de los deportes electrónicos", "Selección de equipos nacionales", "Jugadores y contratos", "Entrenamiento y rutina", "Fondo de premios", "Juego limpio", "Apoyo a los veteranos"], ["Circuito urbano", "Boxes y límites de velocidad", "Admisión de equipos", "Seguridad de la carrera", "Fondo de premios", "Neumáticos y combustible", "Ceremonia de premiación"], ["Reglas del torneo", "Admisión de algoritmos", "Clasificación de jugadores", "Control del tiempo", "Prohibición de ayudas durante la partida", "Arbitraje", "Partidas humano contra IA"], ["Registro de lanzamientos", "Seguridad de cohetes", "Plataformas de lanzamiento", "Iniciativas espaciales", "Educación para jóvenes", "Invitados internacionales", "Salva final"], ["Conservación de recetas", "Arbitraje", "Categorías del concurso", "Calidad de los ingredientes", "Certificación de cocineros", "Procedimiento de cata", "Platos festivos"], ["Calendario del torneo", "Festivos estatales", "Reglas del sorteo", "Procedimiento de premiación", "Días libres", "Ceremonias de apertura", "Invitados de honor"], ["Protección de servidores", "Datos de los ciudadanos", "Estabilidad de los servicios", "Copias de seguridad", "Incidentes cibernéticos", "Acceso a la red", "Identificadores digitales"], ["Análisis de fotografías", "Medición de sombras", "Trabajo con coordenadas", "Verificación de ubicaciones", "Registro de pruebas", "Márgenes de error permitidos", "Informes del explorador"], ["Horas de silencio", "Horario de trabajo", "Turnos de noche", "Recuperación tras el turno", "Alumbrado público", "Servicios nocturnos", "Sueño de Polesia"], ["Receta y normas", "Envasado", "Normas aduaneras", "Logística espacial", "Fecha de caducidad", "Licencias de exportación", "Cata en órbita"], ["Orientación en el terreno", "Señalización", "Rutas alternativas", "Referencias naturales", "Formación en navegación", "Prohibición de mapas obsoletos", "Ayuda a los extraviados"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.es.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Apartado ${a}.${i}: la materia «${templates.es.subs[a - 1][i - 1]}» se rige por el procedimiento establecido por los USZ.`
+    },
+    tr: {
+      art: "Madde",
+      titles: [
+        "Jitomir Çoraplarının Dokunulmazlığı Kanunu",
+        "Şerbetçiotunun Stratejik Statüsü Kanunu",
+        "GeoGuesser Savunma Kanunu",
+        "Jitomir Metro Kanunu",
+        "Devlet Espor Kanunu",
+        "Formula 1 Jitomir Grand Prix Kanunu",
+        "Satranç ve Yapay Zeka Kanunu",
+        "Jitomir Uzay Festivali Kanunu",
+        "Mutfak Onuru Kanunu",
+        "Büyük Polissya Turnuvası ve Tatiller Kanunu",
+        "Polissya Dijital Egemenlik Kanunu",
+        "Koordinat ve Gölge Keşif Tüzüğü",
+        "Gece Aktivitesi ve Polissya İstirahati Kanunu",
+        "Gezegenler Arası Deruny İhracat Tüzüğü",
+        "Haritasız Devlet Navigasyonu Kanunu"
+      ],
+      subtitles: [
+        "Tekstil mirasının hukuki rejimi, bütünlüğü ve dolaşımı",
+        "Devlet rezervi, vergilendirme ve şerbetçiotu kalite kontrolü",
+        "Coğrafi eğitim, nöbet rejimleri ve pin isabeti",
+        "Metro ağının gelişimi, ücretler ve ulaşım kuralları",
+        "Müsabaka statüsü, kadro seçimi ve oyuncu desteği",
+        "Şehir pisti kuralları, pit alanı hızları ve ödül havuzu",
+        "Turnuva kuralları, yapay zeka katılımı ve oyuncu puanları",
+        "Havacılık ve uzay girişimleri, kayıtlar ve fırlatma güvenliği",
+        "Mutfak mirası, jüri değerlendirmesi ve yarışma dalları",
+        "Etkinlik takvimi, resmi tatiller ve ödüllendirme düzeni",
+        "Altyapı koruması, veri güvenliği ve servis sürekliliği",
+        "Fotoğraf, gölge ve koordinat analizi ile doğrulama",
+        "Gece sessizliği, çalışma saatleri ve vardiya sonrası dinlenme",
+        "Taşıma kuralları, ambalaj standartları ve gümrük esasları",
+        "Arazide yön bulma, işaret levhaları ve yedek güzergahlar"
+      ],
+      subs: [["Çorapların tanımı ve türleri", "Çiftin mülkiyeti", "Çiftlerin ayrılmasının yasağı", "Devlet çorap sicili", "Yıkama ve saklama", "Tek çorap kaybının sorumluluğu", "Çorap Günü"], ["Stratejik hammadde statüsü", "Devlet rezervi", "Mahsulün vergilendirilmesi", "Kalite kontrolü", "Çeşit sertifikasyonu", "İhracat kotaları", "Tadım komisyonu"], ["Savunma güçlerinin yapısı", "Keşif görevlisi eğitimi", "Nöbet rotasyonu", "Pin isabeti standartları", "Panoramalarla çalışma", "İpuçlarına göz atma yasağı", "İsabet ödülleri"], ["Hatların inşası", "İstasyon adları ve harita", "Ücret tarifeleri", "Yürüyen merdiven kuralları", "Tren seferleri", "Yolcu güvenliği", "Yeraltı kültürü"], ["Espor statüsü", "Milli takım seçimi", "Oyuncular ve sözleşmeler", "Antrenman ve düzen", "Ödül havuzu", "Adil oyun", "Gazi desteği"], ["Şehir pisti", "Pit alanı ve hız sınırları", "Takım kabulü", "Yarış güvenliği", "Ödül havuzu", "Lastik ve yakıt", "Ödül töreni"], ["Turnuva kuralları", "Algoritma kabulü", "Oyuncu puanları", "Süre kontrolü", "Oyun sırasında ipucu yasağı", "Hakemlik", "İnsana karşı yapay zeka maçları"], ["Fırlatma sicili", "Roket güvenliği", "Fırlatma alanları", "Uzay girişimleri", "Gençlere eğitim", "Uluslararası konuklar", "Kapanış salvosu"], ["Tariflerin korunması", "Jüri değerlendirmesi", "Yarışma dalları", "Malzeme kalitesi", "Aşçı belgelendirmesi", "Tadım usulü", "Bayram yemekleri"], ["Turnuva takvimi", "Resmi tatiller", "Kura kuralları", "Ödüllendirme usulü", "İzin günleri", "Açılış törenleri", "Şeref konukları"], ["Sunucu koruması", "Vatandaş verileri", "Servis sürekliliği", "Yedekleme", "Siber olaylar", "Ağ erişimi", "Dijital kimlikler"], ["Fotoğraf analizi", "Gölge ölçümü", "Koordinatlarla çalışma", "Konum doğrulama", "Kanıtların kayda alınması", "İzin verilen sapmalar", "Keşif raporlaması"], ["Sessizlik saatleri", "Çalışma çizelgesi", "Gece vardiyaları", "Vardiya sonrası dinlenme", "Sokak aydınlatması", "Gece hizmetleri", "Polissya uykusu"], ["Tarif ve standartlar", "Ambalajlama", "Gümrük kuralları", "Uzay lojistiği", "Raf ömrü", "İhracat lisansları", "Yörüngede tadım"], ["Arazide yön bulma", "İşaret levhaları", "Yedek güzergahlar", "Doğal yer işaretleri", "Navigasyon eğitimi", "Eski haritaların yasağı", "Yolunu kaybedenlere yardım"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.tr.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Fıkra ${a}.${i}: “${templates.tr.subs[a - 1][i - 1]}” konusu USZ tarafından belirlenen usule tabidir.`
+    },
+    fr: {
+      art: "Article",
+      titles: [
+        "Loi sur l'inviolabilité des chaussettes de Jytomyr",
+        "Loi sur le statut stratégique du houblon",
+        "Code de défense GeoGuesser",
+        "Loi sur le métro de Jytomyr",
+        "Loi sur l'esport d'État",
+        "Loi sur le Grand Prix de Formule 1 de Jytomyr",
+        "Loi sur les échecs et l'intelligence artificielle",
+        "Loi sur le Festival spatial de Jytomyr",
+        "Loi sur la dignité culinaire",
+        "Loi sur le Grand Tournoi de Polésie et jours fériés",
+        "Loi sur la souveraineté numérique de Polésie",
+        "Code de reconnaissance par coordonnées et ombres",
+        "Loi sur l'activité nocturne et le repos de Polésie",
+        "Statut d'exportation interplanétaire des deruny",
+        "Loi sur la navigation d'État sans cartes"
+      ],
+      subtitles: [
+        "Régime juridique, intégrité et circulation du patrimoine textile",
+        "Réserve d'État, fiscalité et contrôle qualité du houblon",
+        "Formation géographique, tours de garde et précision des repères",
+        "Développement du réseau souterrain, tarifs et règles de circulation",
+        "Statut des compétitions, sélection des équipes et soutien aux joueurs",
+        "Tracé urbain, limites dans les stands et dotation",
+        "Règles des tournois, admission des IA et classement des joueurs",
+        "Initiatives aérospatiales, registres et sécurité des lancements",
+        "Préservation culinaire, jury et catégories du concours",
+        "Calendrier des événements, jours fériés et remise des prix",
+        "Protection des infrastructures, données et stabilité des services",
+        "Analyse de photos, d'ombres et de coordonnées avec vérification",
+        "Tranquillité nocturne, horaires et récupération après service",
+        "Règles de transport, normes d'emballage et formalités douanières",
+        "Orientation sur le terrain, balisage et itinéraires de secours"
+      ],
+      subs: [["Définition et types de chaussettes", "Propriété de la paire", "Interdiction de séparer les paires", "Registre d'État des chaussettes", "Lavage et rangement", "Responsabilité en cas de perte d'une chaussette", "Journée de la chaussette"], ["Statut de matière première stratégique", "Réserve d'État", "Imposition de la récolte", "Contrôle qualité", "Certification des variétés", "Quotas d'exportation", "Commission de dégustation"], ["Structure des forces de défense", "Formation des éclaireurs", "Rotation des gardes", "Normes de précision des repères", "Travail sur les panoramas", "Interdiction de guetter les indices", "Récompenses de précision"], ["Construction des lignes", "Noms des stations et plan", "Tarifs", "Règles dans les escaliers mécaniques", "Horaires des rames", "Sécurité des voyageurs", "Culture du souterrain"], ["Statut de l'esport", "Sélection des équipes nationales", "Joueurs et contrats", "Entraînement et rythme", "Dotation", "Fair-play", "Soutien aux vétérans"], ["Tracé urbain", "Voie des stands et limites de vitesse", "Admission des équipes", "Sécurité de la course", "Dotation", "Pneus et carburant", "Cérémonie de remise des prix"], ["Règles du tournoi", "Admission des algorithmes", "Classement des joueurs", "Contrôle du temps", "Interdiction des conseils en cours de partie", "Arbitrage", "Parties humain contre IA"], ["Registre des lancements", "Sécurité des fusées", "Sites de lancement", "Initiatives spatiales", "Éducation des jeunes", "Invités internationaux", "Salve finale"], ["Préservation des recettes", "Jury", "Catégories du concours", "Qualité des ingrédients", "Certification des cuisiniers", "Procédure de dégustation", "Plats de fête"], ["Calendrier du tournoi", "Jours fériés", "Règles du tirage au sort", "Procédure de remise des prix", "Jours de repos", "Cérémonies d'ouverture", "Invités d'honneur"], ["Protection des serveurs", "Données des citoyens", "Stabilité des services", "Sauvegardes", "Incidents cyber", "Accès au réseau", "Identifiants numériques"], ["Analyse de photos", "Mesure des ombres", "Travail sur les coordonnées", "Vérification des lieux", "Consignation des preuves", "Marges d'erreur admises", "Rapports d'éclaireur"], ["Heures de silence", "Horaires de travail", "Services de nuit", "Récupération après le service", "Éclairage public", "Services nocturnes", "Sommeil de Polésie"], ["Recette et normes", "Emballage", "Règles douanières", "Logistique spatiale", "Durée de conservation", "Licences d'exportation", "Dégustation en orbite"], ["Orientation sur le terrain", "Balisage", "Itinéraires de secours", "Repères naturels", "Formation à la navigation", "Interdiction des cartes périmées", "Aide aux égarés"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.fr.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Alinéa ${a}.${i} : la matière « ${templates.fr.subs[a - 1][i - 1]} » est régie par la procédure fixée par l'USZ.`
+    },
+    de: {
+      art: "Artikel",
+      titles: [
+        "Gesetz über die Unantastbarkeit der Socken von Schytomyr",
+        "Gesetz über den strategischen Status von Hopfen",
+        "GeoGuesser-Verteidigungskodex",
+        "Schytomyr-Metro-Gesetz",
+        "Staats-Esport-Gesetz",
+        "Formel-1-Großer-Preis-von-Schytomyr-Gesetz",
+        "Schach- und Künstliche-Intelligenz-Gesetz",
+        "Schytomyr-Weltraumfestival-Gesetz",
+        "Gesetz über kulinarische Würde",
+        "Gesetz über das Große Polessje-Turnier und Feiertage",
+        "Gesetz über die digitale Souveränität von Polessje",
+        "Kodex für Koordinaten- und Schattenaufklärung",
+        "Gesetz über Nachtaktivität und Erholung in Polessje",
+        "Statut für den interplanetaren Deruny-Export",
+        "Gesetz über staatliche Navigation ohne Karten"
+      ],
+      subtitles: [
+        "Rechtsrahmen, Unversehrtheit und Verkehr des textilen Erbes",
+        "Staatsreserve, Besteuerung und Qualitätskontrolle beim Hopfen",
+        "Geografische Ausbildung, Bereitschaftsdienste und Pin-Genauigkeit",
+        "Ausbau des U-Bahn-Netzes, Tarife und Betriebsregeln",
+        "Wettkampfstatus, Kaderbildung und Spielerförderung",
+        "Stadtkurs-Vorgaben, Boxengassen-Limits und Preisgeld",
+        "Turnierregeln, KI-Zulassung und Spielerwertung",
+        "Raumfahrtinitiativen, Register und Start-Sicherheit",
+        "Küchenpflege, Bewertung durch die Jury und Wettbewerbssparten",
+        "Veranstaltungskalender, Feiertage und Preisvergabe",
+        "Infrastrukturschutz, Datenschutz und Dienststabilität",
+        "Foto-, Schatten- und Koordinatenanalyse samt Prüfung",
+        "Nachtruhe, Arbeitszeiten und Erholung nach Schichten",
+        "Transportregeln, Verpackungsnormen und Zollbestimmungen",
+        "Geländeorientierung, Wegweiser und Ausweichrouten"
+      ],
+      subs: [["Definition und Arten von Socken", "Eigentum am Paar", "Verbot der Paartrennung", "Staatliches Sockenregister", "Waschen und Aufbewahren", "Haftung bei Verlust einer Socke", "Tag der Socke"], ["Status als strategischer Rohstoff", "Staatsreserve", "Besteuerung der Ernte", "Qualitätskontrolle", "Sortenzertifizierung", "Exportquoten", "Verkostungskommission"], ["Aufbau der Verteidigungskräfte", "Ausbildung der Späher", "Dienstrotation", "Pin-Genauigkeitsstandards", "Arbeit mit Panoramen", "Verbot des Hinweis-Spähens", "Preise für Genauigkeit"], ["Streckenbau", "Stationsnamen und Netzplan", "Fahrpreise", "Rolltreppenregeln", "Fahrplan", "Fahrgastsicherheit", "Untergrundkultur"], ["Esport-Status", "Auswahl der Nationalteams", "Spieler und Verträge", "Training und Tagesablauf", "Preisgeld", "Fairplay", "Veteranenförderung"], ["Stadtkurs", "Boxengasse und Tempolimits", "Teamzulassung", "Rennsicherheit", "Preisgeld", "Reifen und Kraftstoff", "Siegerehrung"], ["Turnierregeln", "Zulassung von Algorithmen", "Spielerwertung", "Zeitkontrolle", "Verbot von Hinweisen während der Partie", "Schiedsrichterwesen", "Mensch-gegen-KI-Partien"], ["Startregister", "Raketensicherheit", "Startplätze", "Raumfahrtinitiativen", "Bildung für junge Menschen", "Internationale Gäste", "Abschlusssalut"], ["Bewahrung der Rezepte", "Jurybewertung", "Wettbewerbssparten", "Zutatenqualität", "Zertifizierung von Köchen", "Verkostungsablauf", "Festtagsgerichte"], ["Turnierkalender", "Staatliche Feiertage", "Auslosungsregeln", "Preisverleihung", "Freie Tage", "Eröffnungszeremonien", "Ehrengäste"], ["Serverschutz", "Bürgerdaten", "Dienststabilität", "Datensicherung", "Cybervorfälle", "Netzzugang", "Digitale Kennungen"], ["Fotoanalyse", "Schattenmessung", "Arbeit mit Koordinaten", "Standortprüfung", "Beweissicherung", "Zulässige Fehlertoleranzen", "Späherberichte"], ["Ruhezeiten", "Arbeitszeitplan", "Nachtschichten", "Erholung nach der Schicht", "Straßenbeleuchtung", "Nachtdienste", "Schlaf in Polessje"], ["Rezeptur und Normen", "Verpackung", "Zollvorschriften", "Weltraumlogistik", "Haltbarkeit", "Exportlizenzen", "Verkostung im Orbit"], ["Orientierung im Gelände", "Wegweiser", "Ausweichrouten", "Natürliche Orientierungspunkte", "Navigationsschulung", "Verbot veralteter Karten", "Hilfe für Verirrte"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.de.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Absatz ${a}.${i}: Die Angelegenheit „${templates.de.subs[a - 1][i - 1]}“ richtet sich nach dem von den USZ festgelegten Verfahren.`
+    },
+    it: {
+      art: "Articolo",
+      titles: [
+        "Legge sull'inviolabilità dei calzini di Žytomyr",
+        "Legge sullo status strategico del luppolo",
+        "Codice di difesa GeoGuesser",
+        "Legge sulla metropolitana di Žytomyr",
+        "Legge sugli eSport di Stato",
+        "Legge sul Gran Premio di Formula 1 di Žytomyr",
+        "Legge su scacchi e intelligenza artificiale",
+        "Legge sul Festival spaziale di Žytomyr",
+        "Legge sulla dignità culinaria",
+        "Legge sul Grande Torneo della Polissia e festività",
+        "Legge sulla sovranità digitale della Polissia",
+        "Codice di ricognizione tramite coordinate e ombre",
+        "Legge sull'attività notturna e riposo della Polissia",
+        "Statuto sull'esportazione interplanetaria dei deruny",
+        "Legge sulla navigazione statale senza mappe"
+      ],
+      subtitles: [
+        "Regime giuridico, integrità e circolazione del patrimonio tessile",
+        "Riserva statale, tassazione e controllo qualità del luppolo",
+        "Preparazione geografica, turni di servizio e precisione dei pin",
+        "Sviluppo della rete sotterranea, tariffe e regole di marcia",
+        "Stato delle competizioni, selezione squadre e tutela atleti",
+        "Circuito cittadino, limiti ai box e montepremi",
+        "Regole dei tornei, ammissione IA e classifica giocatori",
+        "Iniziative aerospaziali, registri e sicurezza dei lanci",
+        "Tutela gastronomica, giuria e categorie di gara",
+        "Calendario eventi, festività nazionali e premiazioni",
+        "Protezione infrastrutture, dati e continuità dei servizi",
+        "Analisi di foto, ombre e coordinate con verifica",
+        "Riposo notturno, orari di lavoro e recupero post-turno",
+        "Norme di trasporto, standard d'imballaggio e dogana",
+        "Orientamento sul terreno, segnaletica e percorsi alternativi"
+      ],
+      subs: [["Definizione e tipi di calzini", "Proprietà del paio", "Divieto di separare i paia", "Registro statale dei calzini", "Lavaggio e conservazione", "Responsabilità per lo smarrimento di un calzino", "Giornata del calzino"], ["Status di materia prima strategica", "Riserva statale", "Tassazione del raccolto", "Controllo qualità", "Certificazione delle varietà", "Quote di esportazione", "Commissione di degustazione"], ["Struttura delle forze di difesa", "Addestramento degli esploratori", "Turni di servizio", "Standard di precisione dei pin", "Lavoro con i panorami", "Divieto di sbirciare gli indizi", "Premi per la precisione"], ["Costruzione delle linee", "Nomi delle stazioni e mappa", "Tariffe", "Regole sulle scale mobili", "Orari dei treni", "Sicurezza dei passeggeri", "Cultura del sottosuolo"], ["Status degli eSport", "Selezione delle nazionali", "Giocatori e contratti", "Allenamento e routine", "Montepremi", "Gioco leale", "Sostegno ai veterani"], ["Circuito cittadino", "Corsia box e limiti di velocità", "Ammissione dei team", "Sicurezza della gara", "Montepremi", "Pneumatici e carburante", "Cerimonia di premiazione"], ["Regole del torneo", "Ammissione degli algoritmi", "Classifica dei giocatori", "Controllo del tempo", "Divieto di suggerimenti durante la partita", "Arbitraggio", "Sfide uomo contro IA"], ["Registro dei lanci", "Sicurezza dei razzi", "Piattaforme di lancio", "Iniziative spaziali", "Istruzione per i giovani", "Ospiti internazionali", "Salva finale"], ["Tutela delle ricette", "Giuria", "Categorie del concorso", "Qualità degli ingredienti", "Certificazione dei cuochi", "Procedura di degustazione", "Piatti festivi"], ["Calendario del torneo", "Festività nazionali", "Regole del sorteggio", "Procedura di premiazione", "Giorni di riposo", "Cerimonie di apertura", "Ospiti d'onore"], ["Protezione dei server", "Dati dei cittadini", "Continuità dei servizi", "Copie di backup", "Incidenti informatici", "Accesso alla rete", "Identificativi digitali"], ["Analisi delle foto", "Misurazione delle ombre", "Lavoro con le coordinate", "Verifica delle località", "Registrazione delle prove", "Margini di errore ammessi", "Rapporti dell'esploratore"], ["Ore di silenzio", "Orario di lavoro", "Turni di notte", "Recupero dopo il turno", "Illuminazione stradale", "Servizi notturni", "Sonno della Polissia"], ["Ricetta e standard", "Imballaggio", "Norme doganali", "Logistica spaziale", "Data di scadenza", "Licenze di esportazione", "Degustazione in orbita"], ["Orientamento sul terreno", "Segnaletica", "Percorsi alternativi", "Punti di riferimento naturali", "Formazione alla navigazione", "Divieto di mappe obsolete", "Aiuto a chi si è perso"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.it.subs[a - 1][i - 1]}`,
+      p: (a, i) => `Comma ${a}.${i}: la materia «${templates.it.subs[a - 1][i - 1]}» è disciplinata dalla procedura stabilita dagli USZ.`
+    },
+    zh: {
+      art: "第",
+      titles: [
+        "日托米尔袜子不可侵犯法",
+        "啤酒花战略地位法",
+        "GeoGuesser 防御法典",
+        "日托米尔地铁法",
+        "国家电子竞技法",
+        "日托米尔一级方程式大奖赛法",
+        "国际象棋与人工智能法",
+        "日托米尔航天节法",
+        "烹饪尊严法",
+        "波利西亚大赛与节假日法",
+        "波利西亚数字主权法",
+        "坐标与日影侦察条例",
+        "夜间活动与波利西亚休整法",
+        "行星际土豆饼出口章程",
+        "无地图国家导航法"
+      ],
+      subtitles: [
+        "纺织遗产的法律制度、完整性与流转规范",
+        "国家储备、税费政策与啤酒花质量检验",
+        "地理训练、值守模式与定位点精度要求",
+        "地下线路建设、票价标准与运行规则",
+        "赛事地位、国家队选拔与选手保障",
+        "街道赛道规则、维修区限速与奖金池",
+        "比赛规则、AI 参赛准入与棋手积分",
+        "航天倡议、名录登记与发射安全",
+        "饮食传统保护、评审机制与竞赛组别",
+        "活动日程、法定假日与颁奖程序",
+        "基础设施防护、公民数据与服务稳定",
+        "照片、日影与坐标分析及核验",
+        "夜间静谧、作息安排与班后休整",
+        "运输规定、包装标准与海关规范",
+        "实地辨向、路标设置与备用路线"
+      ],
+      subs: [["袜子的定义与种类", "成对袜子的所有权", "禁止拆散成对袜子", "国家袜子登记册", "洗涤与存放", "丢失单只袜子的责任", "袜子节"], ["战略原料地位", "国家储备", "收成征税", "质量检验", "品种认证", "出口配额", "品鉴委员会"], ["防御力量编制", "侦察员培训", "值守轮换", "定位点精度标准", "全景图作业", "禁止偷看提示", "精度奖励"], ["线路建设", "站名与线路图", "票价标准", "扶梯乘坐规则", "列车时刻表", "乘客安全", "地下文化"], ["电竞地位", "国家队选拔", "选手与合同", "训练与作息", "奖金池", "公平竞赛", "老将扶持"], ["城市赛道", "维修区与限速", "车队准入", "赛事安全", "奖金池", "轮胎与燃料", "颁奖典礼"], ["赛事规则", "算法准入", "棋手积分", "用时控制", "禁止对局中提示", "裁判制度", "人机对弈"], ["发射登记", "火箭安全", "发射场地", "航天倡议", "青少年教育", "国际嘉宾", "闭幕礼炮"], ["菜谱保护", "评审制度", "竞赛组别", "食材质量", "厨师认证", "品鉴程序", "节庆菜肴"], ["赛事日程", "法定假日", "抽签规则", "颁奖程序", "休息日", "开幕仪式", "贵宾席位"], ["服务器防护", "公民数据", "服务稳定", "数据备份", "网络安全事件", "网络接入", "数字身份标识"], ["照片分析", "日影测量", "坐标作业", "地点核验", "证据留存", "允许误差范围", "侦察报告"], ["静谧时段", "工作时间表", "夜班安排", "班后休整", "街道照明", "夜间服务", "波利西亚睡眠"], ["配方与标准", "包装", "海关规定", "航天物流", "保质期", "出口许可", "轨道品鉴"], ["实地辨向", "路标设置", "备用路线", "自然地标", "导航培训", "禁用过时地图", "迷路者救助"]],
+      subPart: (a, i) => `${a}.${i}. ${templates.zh.subs[a - 1][i - 1]}`,
+      p: (a, i) => `第 ${a}.${i} 条：USZ 对“${templates.zh.subs[a - 1][i - 1]}”事项依法规范管理。`
+    }
+  };
+
+  const langTemplate = templates[langCode] || templates.uk;
+  const result = [];
+
+  for (let articleIndex = 0; articleIndex < langTemplate.titles.length; articleIndex++) {
+    const articleNumber = articleIndex + 1;
+    const rawTitle = langTemplate.titles[articleIndex];
+    const heading =
+      langCode === "zh"
+        ? `${langTemplate.art}${articleNumber}条 ${rawTitle}`
+        : `${langTemplate.art} ${articleNumber}. ${rawTitle}`;
+
+    const parts = [];
+    for (let partNumber = 1; partNumber <= 7; partNumber++) {
+      parts.push({
+        subTitle: langTemplate.subPart(articleNumber, partNumber),
+        text: langTemplate.p(articleNumber, partNumber)
+      });
+    }
+
+    result.push({
+      title: heading,
+      subtitle: langTemplate.subtitles[articleIndex],
+      parts: parts
+    });
+  }
+
+  return result;
+}
+
+const siteData = {
+  uk: {
+    leaders: [
+      { name: "Potapik_Cole", role: "Президент СШЖ", desc: "Верховний керівник держави, гарант Конституції та житомирських шкарпеток.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "Головнокомандувач сил GeoGuesser", desc: "Керує розвідкою за єдиним скріншотом дороги та стратегічним запасом пінів на мапі.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Міністр Всього", desc: "Відповідає за все, що не належить жодному іншому міністерству.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Senior GeoGuesser Розвідник", 45000],
+      ["Архітектор Житомирського Метрополітену", 41000],
+      ["IT-спеціаліст з кіберзахисту шкарпеток", 38500],
+      ["Головний дегустатор хмелю", 35000],
+      ["Пілот Формули-1 Житомир", 33000],
+      ["Шеф-кухар державного рівня", 29500],
+      ["Тренер ШІ-шахістів", 27000],
+      ["Капітан кіберспортивної збірної", 25000],
+      ["Космічний фестивальний інженер", 22000],
+      ["Рефері турніру Полісся", 19000]
+    ],
+    schools: [
+      ["Житомирський Університет Кібердобра", "GeoGuesser і картографія", 98.7, "Стипендія 4 000 Ж.$"],
+      ["Академія Шкарпеткознавства", "Текстильна безпека", 96.2, "Навчання 6 500 Ж.$/рік"],
+      ["Політехніка Метро-Ж", "Підземна архітектура", 94.8, "Навчання 8 000 Ж.$/рік"],
+      ["Інститут Хмелю та Піни", "Агротехнології", 92.5, "Стипендія 2 800 Ж.$"],
+      ["Київсько-Житомирська Школа ШІ", "Штучний інтелект", 91.9, "Навчання 9 200 Ж.$/рік"],
+      ["Коледж Автоспорту Калинівка", "Автоспорт", 90.3, "Навчання 5 400 Ж.$/рік"],
+      ["Шахова Академія ім. Deep Blue-Ж", "Шахи", 88.6, "Стипендія 3 100 Ж.$"],
+      ["Кулінарний Ліцей Полісся", "Кулінарія", 86.4, "Навчання 4 200 Ж.$/рік"],
+      ["Космічний Інститут Житомира", "Космонавтика", 84.1, "Стипендія 3 600 Ж.$"],
+      ["Кіберспортивний Університет СШЖ", "Кіберспорт", 82.0, "Навчання 5 000 Ж.$/рік"]
+    ],
+    laws: makeLaws("uk"),
+    events: [
+      "GeoGuesser World Cup", "Раллі Калинівка", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "Кубок СШЖ з кіберспорту", "Фестиваль Житомирського Космосу", "Великий Турнір Полісся"
+    ],
+    cities: [
+      { n: "Кутаїсі (Грузія)", y: 1997, f: "Культура та освіта" },
+      { n: "Битом (Польща)", y: 1993, f: "Промисловість і спорт" },
+      { n: "Плоцьк (Польща)", y: 1995, f: "Економіка та туризм" },
+      { n: "Монтана (Болгарія)", y: 2001, f: "Торгівля та молодь" },
+      { n: "Нью-Шкарпеткоград", y: 2026, f: "Спільне виробництво шкарпеток" },
+      { n: "Піно-Сіті", y: 2026, f: "Обмін досвідом у GeoGuesser" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "Чемпіон GeoGuesser World Cup 2026", r: "№1" },
+      { n: "ZhitoCS", d: "CS2", a: "MVP IEM Zhitomir Major 2026", r: "№2" },
+      { n: "Kalyn_Racer", d: "Автоспорт", a: "Переможець раллі Калинівка 2026", r: "№3" },
+      { n: "AI_Grandmaster", d: "Шахи", a: "Чемпіон AI Chess Championship 2026", r: "№4" }
+    ]
+  },
+  en: {
+    leaders: [
+      { name: "Potapik_Cole", role: "President of the USZ", desc: "Supreme head of state, guarantor of the Constitution and Zhitomir socks.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "Commander-in-Chief of GeoGuesser Forces", desc: "Leads reconnaissance from a single road frame and strategic map pins.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Minister of Everything", desc: "Responsible for everything outside any other ministry's remit.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Senior GeoGuesser Scout", 45000],
+      ["Zhitomir Metro Architect", 41000],
+      ["Sock Cybersecurity IT Specialist", 38500],
+      ["Chief Hops Taster", 35000],
+      ["Formula 1 Zhitomir Driver", 33000],
+      ["State-Level Executive Chef", 29500],
+      ["AI Chess Coach", 27000],
+      ["National Esports Captain", 25000],
+      ["Space Festival Engineer", 22000],
+      ["Polissia Tournament Referee", 19000]
+    ],
+    schools: [
+      ["Zhitomir University of CyberGood", "GeoGuesser & Cartography", 98.7, "Grant 4,000 Z.$"],
+      ["Academy of Sock Studies", "Textile Security", 96.2, "Tuition 6,500 Z.$/yr"],
+      ["Metro-Z Polytechnic", "Subterranean Architecture", 94.8, "Tuition 8,000 Z.$/yr"],
+      ["Institute of Hops and Pins", "Agrotech", 92.5, "Grant 2,800 Z.$"],
+      ["Kyiv-Zhitomir AI School", "Artificial Intelligence", 91.9, "Tuition 9,200 Z.$/yr"],
+      ["Kalynivka Motorsport College", "Motorsport", 90.3, "Tuition 5,400 Z.$/yr"],
+      ["Deep Blue-Z Chess Academy", "Chess", 88.6, "Grant 3,100 Z.$"],
+      ["Polissia Culinary Lyceum", "Culinary Arts", 86.4, "Tuition 4,200 Z.$/yr"],
+      ["Zhitomir Space Institute", "Cosmonautics", 84.1, "Grant 3,600 Z.$"],
+      ["USZ Esports University", "Esports", 82.0, "Tuition 5,000 Z.$/yr"]
+    ],
+    laws: makeLaws("en"),
+    events: [
+      "GeoGuesser World Cup", "Rally Kalynivka", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "USZ Esports Cup", "Zhitomir Space Festival", "Great Polissia Tournament"
+    ],
+    cities: [
+      { n: "Kutaisi (Georgia)", y: 1997, f: "Culture and education" },
+      { n: "Bytom (Poland)", y: 1993, f: "Industry and sports" },
+      { n: "Płock (Poland)", y: 1995, f: "Economy and tourism" },
+      { n: "Montana (Bulgaria)", y: 2001, f: "Trade and youth" },
+      { n: "New Sockgrad", y: 2026, f: "Joint sock manufacturing" },
+      { n: "Pin-City", y: 2026, f: "GeoGuesser field exchange" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "GeoGuesser World Cup 2026 Champion", r: "#1" },
+      { n: "ZhitoCS", d: "CS2", a: "IEM Zhitomir Major 2026 MVP", r: "#2" },
+      { n: "Kalyn_Racer", d: "Motorsport", a: "Rally Kalynivka 2026 Winner", r: "#3" },
+      { n: "AI_Grandmaster", d: "Chess", a: "AI Chess Championship 2026 Winner", r: "#4" }
+    ]
+  },
+  es: {
+    leaders: [
+      { name: "Potapik_Cole", role: "Presidente de los USZ", desc: "Jefe supremo del Estado, garante de la Constitución y de los calcetines de Zhitomir.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "Comandante en Jefe de fuerzas GeoGuesser", desc: "Dirige la inteligencia a partir de una captura de carretera y pines estratégicos.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Ministro de Todo", desc: "Responsable de todo lo que no corresponde a ningún otro ministerio.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Explorador Senior de GeoGuesser", 45000],
+      ["Arquitecto del Metro de Zhitomir", 41000],
+      ["Especialista IT en ciberseguridad de calcetines", 38500],
+      ["Catador Jefe de Lúpulo", 35000],
+      ["Piloto de Fórmula 1 Zhitomir", 33000],
+      ["Chef Ejecutivo Estatal", 29500],
+      ["Entrenador de Ajedrez IA", 27000],
+      ["Capitán de la selección de esports", 25000],
+      ["Ingeniero del Festival Espacial", 22000],
+      ["Árbitro del Torneo de Polesia", 19000]
+    ],
+    schools: [
+      ["Universidad de Ciberbien de Zhitomir", "GeoGuesser y cartografía", 98.7, "Beca 4 000 Z.$"],
+      ["Academia de Calcetinología", "Seguridad textil", 96.2, "Matrícula 6 500 Z.$/año"],
+      ["Politécnica Metro-Z", "Arquitectura subterránea", 94.8, "Matrícula 8 000 Z.$/año"],
+      ["Instituto del Lúpulo y los Pines", "Agrotecnología", 92.5, "Beca 2 800 Z.$"],
+      ["Escuela de IA de Kiev-Zhitomir", "Inteligencia artificial", 91.9, "Matrícula 9 200 Z.$/año"],
+      ["Colegio de Automovilismo Kalynivka", "Automovilismo", 90.3, "Matrícula 5 400 Z.$/año"],
+      ["Academia de Ajedrez Deep Blue-Z", "Ajedrez", 88.6, "Beca 3 100 Z.$"],
+      ["Liceo Culinario de Polesia", "Gastronomía", 86.4, "Matrícula 4 200 Z.$/año"],
+      ["Instituto Espacial de Zhitomir", "Cosmonáutica", 84.1, "Beca 3 600 Z.$"],
+      ["Universidad de Esports USZ", "Esports", 82.0, "Matrícula 5 000 Z.$/año"]
+    ],
+    laws: makeLaws("es"),
+    events: [
+      "GeoGuesser World Cup", "Rally Kalynivka", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "Copa de Esports USZ", "Festival Espacial de Zhitomir", "Gran Torneo de Polesia"
+    ],
+    cities: [
+      { n: "Kutaisi (Georgia)", y: 1997, f: "Cultura y educación" },
+      { n: "Bytom (Polonia)", y: 1993, f: "Industria y deporte" },
+      { n: "Płock (Polonia)", y: 1995, f: "Economía y turismo" },
+      { n: "Montana (Bulgaria)", y: 2001, f: "Comercio y juventud" },
+      { n: "Nuevo Calcetingrado", y: 2026, f: "Fabricación conjunta de calcetines" },
+      { n: "Pin-City", y: 2026, f: "Intercambio táctico en GeoGuesser" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "Campeón GeoGuesser World Cup 2026", r: "N.º 1" },
+      { n: "ZhitoCS", d: "CS2", a: "MVP IEM Zhitomir Major 2026", r: "N.º 2" },
+      { n: "Kalyn_Racer", d: "Automovilismo", a: "Ganador del Rally Kalynivka 2026", r: "N.º 3" },
+      { n: "AI_Grandmaster", d: "Ajedrez", a: "Campeón AI Chess Championship 2026", r: "N.º 4" }
+    ]
+  },
+  tr: {
+    leaders: [
+      { name: "Potapik_Cole", role: "USZ Başkanı", desc: "Devletin en yüksek yöneticisi, Anayasa ve Jitomir çoraplarının teminatı.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "GeoGuesser Kuvvetleri Başkomutanı", desc: "Tek bir yol karesi ve stratejik harita raptiyeleriyle keşif yönetir.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Her Şey Bakanı", desc: "Başka hiçbir bakanlığa ait olmayan her şeyden sorumludur.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Kıdemli GeoGuesser Keşifçisi", 45000],
+      ["Jitomir Metrosu Mimarı", 41000],
+      ["Çorap Siber Güvenliği BT Uzmanı", 38500],
+      ["Baş Şerbetçiotu Tadımcısı", 35000],
+      ["Formula 1 Jitomir Pilotu", 33000],
+      ["Devlet Seviyesinde Baş Aşçı", 29500],
+      ["YZ Satranç Antrenörü", 27000],
+      ["Espor Milli Takım Kaptanı", 25000],
+      ["Uzay Festivali Mühendisi", 22000],
+      ["Polissya Turnuvası Hakemi", 19000]
+    ],
+    schools: [
+      ["Jitomir Siber İyilik Üniversitesi", "GeoGuesser ve haritacılık", 98.7, "Burs 4.000 J.$"],
+      ["Çorap Bilimi Akademisi", "Tekstil güvenliği", 96.2, "Ücret 6.500 J.$/yıl"],
+      ["Metro-J Politeknik", "Yeraltı mimarisi", 94.8, "Ücret 8.000 J.$/yıl"],
+      ["Şerbetçiotu ve Raptiye Enstitüsü", "Tarım teknolojileri", 92.5, "Burs 2.800 J.$"],
+      ["Kiev-Jitomir YZ Okulu", "Yapay zeka", 91.9, "Ücret 9.200 J.$/yıl"],
+      ["Kalynivka Motor Sporları Koleji", "Motor sporları", 90.3, "Ücret 5.400 J.$/yıl"],
+      ["Deep Blue-J Satranç Akademisi", "Satranç", 88.6, "Burs 3.100 J.$"],
+      ["Polissya Mutfak Lisesi", "Mutfak sanatları", 86.4, "Ücret 4.200 J.$/yıl"],
+      ["Jitomir Uzay Enstitüsü", "Uzay bilimleri", 84.1, "Burs 3.600 J.$"],
+      ["USZ Espor Üniversitesi", "Espor", 82.0, "Ücret 5.000 J.$/yıl"]
+    ],
+    laws: makeLaws("tr"),
+    events: [
+      "GeoGuesser World Cup", "Kalynivka Rallisi", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "USZ Espor Kupası", "Jitomir Uzay Festivali", "Büyük Polissya Turnuvası"
+    ],
+    cities: [
+      { n: "Kutaisi (Gürcistan)", y: 1997, f: "Kültür ve eğitim" },
+      { n: "Bytom (Polonya)", y: 1993, f: "Sanayi ve spor" },
+      { n: "Płock (Polonya)", y: 1995, f: "Ekonomi ve turizm" },
+      { n: "Montana (Bulgaristan)", y: 2001, f: "Ticaret ve gençlik" },
+      { n: "Yeni Çorapgrad", y: 2026, f: "Ortak çorap üretimi" },
+      { n: "Pin-City", y: 2026, f: "GeoGuesser saha deneyimi" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "GeoGuesser World Cup 2026 Şampiyonu", r: "1. Sıra" },
+      { n: "ZhitoCS", d: "CS2", a: "IEM Zhitomir Major 2026 MVP", r: "2. Sıra" },
+      { n: "Kalyn_Racer", d: "Motor sporları", a: "Kalynivka Rallisi 2026 Şampiyonu", r: "3. Sıra" },
+      { n: "AI_Grandmaster", d: "Satranç", a: "AI Chess Championship 2026 Şampiyonu", r: "4. Sıra" }
+    ]
+  },
+  fr: {
+    leaders: [
+      { name: "Potapik_Cole", role: "Président de l'USZ", desc: "Chef suprême de l'État, garant de la Constitution et des chaussettes de Jytomyr.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "Commandant en chef des forces GeoGuesser", desc: "Dirige la reconnaissance à partir d'une capture de route et de repères stratégiques.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Ministre de Tout", desc: "Responsable de tout ce qui ne relève d'aucun autre ministère.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Éclaireur Senior GeoGuesser", 45000],
+      ["Architecte du Métro de Jytomyr", 41000],
+      ["Spécialiste IT cybersécurité des chaussettes", 38500],
+      ["Dégustateur en chef de houblon", 35000],
+      ["Pilote Formule 1 Jytomyr", 33000],
+      ["Chef exécutif d'État", 29500],
+      ["Entraîneur d'échecs IA", 27000],
+      ["Capitaine de l'équipe nationale d'esport", 25000],
+      ["Ingénieur du Festival Spatial", 22000],
+      ["Arbitre du Tournoi de Polésie", 19000]
+    ],
+    schools: [
+      ["Université du Cyberbien de Jytomyr", "GeoGuesser et cartographie", 98.7, "Bourse 4 000 J.$"],
+      ["Académie de Chaussettologie", "Sécurité textile", 96.2, "Scolarité 6 500 J.$/an"],
+      ["Polytechnique Métro-J", "Architecture souterraine", 94.8, "Scolarité 8 000 J.$/an"],
+      ["Institut du Houblon et des Repères", "Agrotechnologie", 92.5, "Bourse 2 800 J.$"],
+      ["École d'IA de Kyïv-Jytomyr", "Intelligence artificielle", 91.9, "Scolarité 9 200 J.$/an"],
+      ["Collège de Sport Automobile Kalynivka", "Sport automobile", 90.3, "Scolarité 5 400 J.$/an"],
+      ["Académie d'Échecs Deep Blue-J", "Échecs", 88.6, "Bourse 3 100 J.$"],
+      ["Lycée Culinaire de Polésie", "Art culinaire", 86.4, "Scolarité 4 200 J.$/an"],
+      ["Institut Spatial de Jytomyr", "Cosmonautique", 84.1, "Bourse 3 600 J.$"],
+      ["Université d'Esport USZ", "Esport", 82.0, "Scolarité 5 000 J.$/an"]
+    ],
+    laws: makeLaws("fr"),
+    events: [
+      "GeoGuesser World Cup", "Rallye Kalynivka", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "Coupe d'Esport USZ", "Festival Spatial de Jytomyr", "Grand Tournoi de Polésie"
+    ],
+    cities: [
+      { n: "Koutaïssi (Géorgie)", y: 1997, f: "Culture et éducation" },
+      { n: "Bytom (Pologne)", y: 1993, f: "Industrie et sport" },
+      { n: "Płock (Pologne)", y: 1995, f: "Économie et tourisme" },
+      { n: "Montana (Bulgarie)", y: 2001, f: "Commerce et jeunesse" },
+      { n: "Nouvelle-Chaussetteville", y: 2026, f: "Production conjointe de chaussettes" },
+      { n: "Pin-City", y: 2026, f: "Échange terrain GeoGuesser" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "Champion GeoGuesser World Cup 2026", r: "N° 1" },
+      { n: "ZhitoCS", d: "CS2", a: "MVP IEM Zhitomir Major 2026", r: "N° 2" },
+      { n: "Kalyn_Racer", d: "Sport automobile", a: "Vainqueur du Rallye Kalynivka 2026", r: "N° 3" },
+      { n: "AI_Grandmaster", d: "Échecs", a: "Champion AI Chess Championship 2026", r: "N° 4" }
+    ]
+  },
+  de: {
+    leaders: [
+      { name: "Potapik_Cole", role: "Präsident der USZ", desc: "Oberstes Staatsoberhaupt, Garant der Verfassung und der Socken von Schytomyr.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "Oberbefehlshaber der GeoGuesser-Streitkräfte", desc: "Leitet Aufklärung anhand eines Straßenbildes und strategischer Kartenpunkte.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Minister für Alles", desc: "Zuständig für alles, was in kein anderes Ministerium fällt.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Senior GeoGuesser-Aufklärer", 45000],
+      ["Architekt der Metro Schytomyr", 41000],
+      ["IT-Spezialist für Sockensicherheit", 38500],
+      ["Chef-Hopfenverkoster", 35000],
+      ["Formel-1-Fahrer Schytomyr", 33000],
+      ["Staatskoch", 29500],
+      ["KI-Schachtrainer", 27000],
+      ["Kapitän der Esport-Nationalmannschaft", 25000],
+      ["Ingenieur des Weltraumfestivals", 22000],
+      ["Schiedsrichter des Polessje-Turniers", 19000]
+    ],
+    schools: [
+      ["Universität für Cybergutes Schytomyr", "GeoGuesser & Kartografie", 98.7, "Stipendium 4.000 J.$"],
+      ["Akademie für Sockenwissenschaften", "Textilsicherheit", 96.2, "Gebühr 6.500 J.$/Jahr"],
+      ["Polytechnikum Metro-S", "Unterirdische Architektur", 94.8, "Gebühr 8.000 J.$/Jahr"],
+      ["Institut für Hopfen und Pins", "Agrartechnologie", 92.5, "Stipendium 2.800 J.$"],
+      ["Kyjiw-Schytomyr KI-Schule", "Künstliche Intelligenz", 91.9, "Gebühr 9.200 J.$/Jahr"],
+      ["Motorsport-College Kalyniwka", "Motorsport", 90.3, "Gebühr 5.400 J.$/Jahr"],
+      ["Schachakademie Deep Blue-S", "Schach", 88.6, "Stipendium 3.100 J.$"],
+      ["Kulinarisches Lyzeum Polessje", "Kulinarik", 86.4, "Gebühr 4.200 J.$/Jahr"],
+      ["Weltrauminstitut Schytomyr", "Raumfahrt", 84.1, "Stipendium 3.600 J.$"],
+      ["USZ Esport-Universität", "Esport", 82.0, "Gebühr 5.000 J.$/Jahr"]
+    ],
+    laws: makeLaws("de"),
+    events: [
+      "GeoGuesser World Cup", "Rallye Kalyniwka", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "USZ Esport-Pokal", "Weltraumfestival Schytomyr", "Großes Polessje-Turnier"
+    ],
+    cities: [
+      { n: "Kutaissi (Georgien)", y: 1997, f: "Kultur und Bildung" },
+      { n: "Bytom (Polen)", y: 1993, f: "Industrie und Sport" },
+      { n: "Płock (Polen)", y: 1995, f: "Wirtschaft und Tourismus" },
+      { n: "Montana (Bulgarien)", y: 2001, f: "Handel und Jugend" },
+      { n: "Neu-Sockengrad", y: 2026, f: "Gemeinsame Sockenproduktion" },
+      { n: "Pin-City", y: 2026, f: "GeoGuesser-Erfahrungsaustausch" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "GeoGuesser World Cup 2026 Champion", r: "Nr. 1" },
+      { n: "ZhitoCS", d: "CS2", a: "IEM Zhitomir Major 2026 MVP", r: "Nr. 2" },
+      { n: "Kalyn_Racer", d: "Motorsport", a: "Sieger der Rallye Kalyniwka 2026", r: "Nr. 3" },
+      { n: "AI_Grandmaster", d: "Schach", a: "AI Chess Championship 2026 Sieger", r: "Nr. 4" }
+    ]
+  },
+  it: {
+    leaders: [
+      { name: "Potapik_Cole", role: "Presidente degli USZ", desc: "Capo supremo dello Stato, garante della Costituzione e dei calzini di Žytomyr.", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "Comandante in Capo delle forze GeoGuesser", desc: "Guida la ricognizione da un singolo frame stradale e pin strategici.", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "Ministro di Tutto", desc: "Responsabile di tutto ciò che non spetta ad altri ministeri.", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["Esploratore Senior GeoGuesser", 45000],
+      ["Architetto della Metropolitana di Žytomyr", 41000],
+      ["Specialista IT per la sicurezza dei calzini", 38500],
+      ["Assaggiatore Capo di Luppolo", 35000],
+      ["Pilota Formula 1 Žytomyr", 33000],
+      ["Chef Esecutivo Statale", 29500],
+      ["Allenatore di Scacchi IA", 27000],
+      ["Capitano della nazionale eSport", 25000],
+      ["Ingegnere del Festival Spaziale", 22000],
+      ["Arbitro del Torneo della Polissia", 19000]
+    ],
+    schools: [
+      ["Università del Ciberbene di Žytomyr", "GeoGuesser e cartografia", 98.7, "Borsa 4.000 J.$"],
+      ["Accademia di Calzettologia", "Sicurezza tessile", 96.2, "Retta 6.500 J.$/anno"],
+      ["Politecnico Metro-Ž", "Architettura sotterranea", 94.8, "Retta 8.000 J.$/anno"],
+      ["Istituto del Luppolo e dei Pin", "Agrotecnologia", 92.5, "Borsa 2.800 J.$"],
+      ["Scuola di IA di Kiev-Žytomyr", "Intelligenza artificiale", 91.9, "Retta 9.200 J.$/anno"],
+      ["Collegio Motorsport Kalynivka", "Motorsport", 90.3, "Retta 5.400 J.$/anno"],
+      ["Accademia di Scacchi Deep Blue-Ž", "Scacchi", 88.6, "Borsa 3.100 J.$"],
+      ["Liceo Culinario della Polissia", "Arte culinaria", 86.4, "Retta 4.200 J.$/anno"],
+      ["Istituto Spaziale di Žytomyr", "Cosmonautica", 84.1, "Borsa 3.600 J.$"],
+      ["Università eSport USZ", "eSport", 82.0, "Retta 5.000 J.$/anno"]
+    ],
+    laws: makeLaws("it"),
+    events: [
+      "GeoGuesser World Cup", "Rally Kalynivka", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "Coppa eSport USZ", "Festival Spaziale di Žytomyr", "Grande Torneo della Polissia"
+    ],
+    cities: [
+      { n: "Kutaisi (Georgia)", y: 1997, f: "Cultura e istruzione" },
+      { n: "Bytom (Polonia)", y: 1993, f: "Industria e sport" },
+      { n: "Płock (Polonia)", y: 1995, f: "Economia e turismo" },
+      { n: "Montana (Bulgaria)", y: 2001, f: "Commercio e giovani" },
+      { n: "Nuova Calzettograd", y: 2026, f: "Produzione congiunta di calzini" },
+      { n: "Pin-City", y: 2026, f: "Scambio tattico GeoGuesser" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "Campione GeoGuesser World Cup 2026", r: "N. 1" },
+      { n: "ZhitoCS", d: "CS2", a: "MVP IEM Zhitomir Major 2026", r: "N. 2" },
+      { n: "Kalyn_Racer", d: "Motorsport", a: "Vincitore Rally Kalynivka 2026", r: "N. 3" },
+      { n: "AI_Grandmaster", d: "Scacchi", a: "Vincitore AI Chess Championship 2026", r: "N. 4" }
+    ]
+  },
+  zh: {
+    leaders: [
+      { name: "Potapik_Cole", role: "USZ 总统", desc: "国家最高领导人，宪法与日托米尔袜子的捍卫者。", links: [["TikTok", "https://www.tiktok.com/@potapik_cole_ninjago"]] },
+      { name: "G_Reks", role: "GeoGuesser 部队总司令", desc: "依靠单张道路画面与战略地图定位点指挥侦察。", links: [["TikTok", "https://www.tiktok.com/@reksxxx"], ["Telegram", "https://t.me/G_reks"]] },
+      { name: "ArVi", role: "万事部长", desc: "负责不属于任何其他部委管辖的一切事务。", links: [["TikTok", "https://www.tiktok.com/@arvi_0fficial"]] }
+    ],
+    jobs: [
+      ["高级 GeoGuesser 侦察员", 45000],
+      ["日托米尔地铁建筑师", 41000],
+      ["袜子网络安全 IT 专家", 38500],
+      ["首席啤酒花品鉴师", 35000],
+      ["日托米尔一级方程式车手", 33000],
+      ["国家级行政主厨", 29500],
+      ["AI 国际象棋教练", 27000],
+      ["国家电竞队队长", 25000],
+      ["航天节工程师", 22000],
+      ["波利西亚锦标赛裁判", 19000]
+    ],
+    schools: [
+      ["日托米尔赛博善意大学", "GeoGuesser 与制图学", 98.7, "奖学金 4,000 J.$"],
+      ["袜学研究院", "纺织安全", 96.2, "学费 6,500 J.$/年"],
+      ["地铁-J 理工学院", "地下建筑", 94.8, "学费 8,000 J.$/年"],
+      ["啤酒花与定位点研究所", "农业科技", 92.5, "奖学金 2,800 J.$"],
+      ["基辅-日托米尔 AI 学校", "人工智能", 91.9, "学费 9,200 J.$/年"],
+      ["卡利尼夫卡赛车学院", "赛车运动", 90.3, "学费 5,400 J.$/年"],
+      ["深蓝-J 国际象棋学院", "国际象棋", 88.6, "奖学金 3,100 J.$"],
+      ["波利西亚烹饪中学", "烹饪艺术", 86.4, "学费 4,200 J.$/年"],
+      ["日托米尔航天学院", "航天工程", 84.1, "奖学金 3,600 J.$"],
+      ["USZ 电竞大学", "电子竞技", 82.0, "学费 5,000 J.$/年"]
+    ],
+    laws: makeLaws("zh"),
+    events: [
+      "GeoGuesser World Cup", "卡利尼夫卡拉力赛", "Formula 1 Zhitomir Grand-Prix", "IEM Zhitomir Major",
+      "PGL Zhitomir", "BLAST Premier Zhitomir", "StarLadder Zhitomir", "Zhitomir Cooking Championship",
+      "AI Chess Championship", "USZ 电竞杯", "日托米尔航天节", "波利西亚大赛"
+    ],
+    cities: [
+      { n: "库塔伊西（格鲁吉亚）", y: 1997, f: "文化与教育" },
+      { n: "比托姆（波兰）", y: 1993, f: "工业与体育" },
+      { n: "普沃茨克（波兰）", y: 1995, f: "经济与旅游" },
+      { n: "蒙大拿（保加利亚）", y: 2001, f: "贸易与青年" },
+      { n: "新袜子城", y: 2026, f: "联合袜业制造" },
+      { n: "定位点城", y: 2026, f: "GeoGuesser 实战交流" }
+    ],
+    fame: [
+      { n: "RexGeo", d: "GeoGuesser", a: "2026 GeoGuesser 世界杯冠军", r: "第1名" },
+      { n: "ZhitoCS", d: "CS2", a: "2026 IEM 日托米尔大师赛 MVP", r: "第2名" },
+      { n: "Kalyn_Racer", d: "赛车运动", a: "2026 卡利尼夫卡拉力赛冠军", r: "第3名" },
+      { n: "AI_Grandmaster", d: "国际象棋", a: "2026 AI 国际象棋锦标赛冠军", r: "第4名" }
+    ]
+  }
+};
+
+let currentLang = "uk";
+let isGarbledRu = false;
+let currentEvents = [];
+
+const eco = {
+  budget: 12.47,
+  usd: 2.86,
+  uah: 89.0,
+  eur: 2.34,
+  pop: 136000000
+};
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const arrow = diff => diff >= 0 ? '<span class="up">▲</span>' : '<span class="down">▼</span>';
+
+function getData(code = currentLang) {
+  return siteData[code] || siteData.uk;
+}
+
+function t(key, code = currentLang) {
+  const dict = uiDict[code] || uiDict.uk;
+  return dict[key] || uiDict.uk[key] || "";
+}
+
+function drift(rate) {
+  const pct = rnd(0.005, 0.015) * (Math.random() < 0.5 ? -1 : 1);
+  return rate * (1 + pct);
+}
+
+function renderEco(bDiff = 0, pDiff = 0) {
+  const loc = localeMap[currentLang] || "uk-UA";
+  const trlnLabel = t("trln_short");
+  document.getElementById("budget").textContent = eco.budget.toFixed(3);
+  document.getElementById("usd").textContent = "$ " + (eco.budget * eco.usd).toFixed(2) + " " + trlnLabel;
+  document.getElementById("uah").textContent = "₴ " + (eco.budget * eco.uah).toFixed(2) + " " + trlnLabel;
+  document.getElementById("eur").textContent = "€ " + (eco.budget * eco.eur).toFixed(2) + " " + trlnLabel;
+  document.getElementById("rateUsd").textContent = "1 Ж.$ ≈ " + eco.usd.toFixed(3) + " $";
+  document.getElementById("rateUah").textContent = "1 Ж.$ ≈ " + eco.uah.toFixed(2) + " ₴";
+  document.getElementById("rateEur").textContent = "1 Ж.$ ≈ " + eco.eur.toFixed(3) + " €";
+  document.getElementById("pop").textContent = eco.pop.toLocaleString(loc);
+  document.getElementById("budgetArrow").innerHTML = arrow(bDiff);
+  document.getElementById("popArrow").innerHTML = arrow(pDiff);
+  if (isGarbledRu) applyGarble();
+}
+
+function tickEco() {
+  eco.usd = drift(eco.usd);
+  eco.uah = drift(eco.uah);
+  eco.eur = drift(eco.eur);
+  const bDiff = rnd(-0.02, 0.02);
+  eco.budget = Math.max(0.1, eco.budget + bDiff);
+  const pDiff = Math.random() < 0.2 ? -(1 + Math.floor(Math.random() * 2)) : (1 + Math.floor(Math.random() * 3));
+  eco.pop = Math.max(0, eco.pop + pDiff);
+  renderEco(bDiff, pDiff);
+}
+
+function renderLeaders() {
+  const list = getData().leaders;
+  document.getElementById("leadersGrid").innerHTML = list.map(l => `
+    <div class="card">
+      <div class="av">${l.name[0]}</div>
+      <h3>${l.name}</h3>
+      <div class="small">${l.role}</div>
+      <p>${l.desc}</p>
+      ${l.links.map(k => `<a class="btn" target="_blank" rel="noopener noreferrer" href="${k[1]}">${k[0]}</a>`).join("")}
+    </div>
+  `).join("");
+}
+
+function renderRatings() {
+  const loc = localeMap[currentLang] || "uk-UA";
+  const data = getData();
+  document.getElementById("jobs").innerHTML = data.jobs.map(j =>
+    `<li>${j[0]} — <strong>${j[1].toLocaleString(loc)} Ж.$</strong>${t("perMonth")}</li>`
+  ).join("");
+  document.getElementById("schools").innerHTML = data.schools.map(s =>
+    `<li>${s[0]} — ${s[2]} ${t("points")} · ${s[1]} · ${s[3]}</li>`
+  ).join("");
+}
+
+function renderLaws() {
+  const data = getData();
+  document.getElementById("laws").innerHTML = data.laws.map(a => `
+    <details>
+      <summary>${a.title}<br><span style="font-weight:400;font-size:.85em;opacity:.75">${a.subtitle}</span></summary>
+      <div class="body"><ol style="list-style:none;padding-left:0">${a.parts.map(p => `<li style="margin-bottom:.5rem"><strong>${p.subTitle}</strong><br>${p.text}</li>`).join("")}</ol></div>
+    </details>
+  `).join("");
+}
+
+function randomDate() {
+  const start = new Date(2027, 0, 1).getTime();
+  const end = new Date(2030, 11, 31).getTime();
+  return start + Math.random() * (end - start);
+}
+
+function pickNewEvents() {
+  const count = getData().events.length;
+  const pool = Array.from({ length: count }, (_, i) => i);
+  const picked = [];
+  while (picked.length < 3 && pool.length > 0) {
+    picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  currentEvents = picked.map(idx => ({ idx, ts: randomDate() }));
+  drawEvents();
+}
+
+function drawEvents() {
+  const loc = localeMap[currentLang] || "uk-UA";
+  const evList = getData().events;
+  document.getElementById("eventsGrid").innerHTML = currentEvents.map(e => `
+    <div class="card">
+      <h3>${evList[e.idx]}</h3>
+      <div class="small">${new Date(e.ts).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })}</div>
+    </div>
+  `).join("");
+}
+
+function renderCities() {
+  document.getElementById("citiesGrid").innerHTML = getData().cities.map(c => `
+    <div class="card">
+      <h3>${c.n}</h3>
+      <div class="small">${t("agreement")}: ${c.y}</div>
+      <p>${c.f}</p>
+    </div>
+  `).join("");
+}
+
+function renderFame() {
+  document.getElementById("fameGrid").innerHTML = getData().fame.map(f => `
+    <div class="card">
+      <div class="av">${f.n[0]}</div>
+      <h3>${f.n}</h3>
+      <div class="small">${f.d} · ${t("rating")} ${f.r}</div>
+      <p>${f.a}</p>
+    </div>
+  `).join("");
+}
+
+/* ---------- Мови та режим "ru" ---------- */
+const glyphs = "ЖѪ҉ӜЯ░▒▓☥ж愛龍語ꙮ§¶ǂ✺ΩΨ鬱䷀ﬡ∑∂ʘ";
+const cleanTexts = new WeakMap();
+
+function garbleString(text) {
+  return text.replace(/\S/g, () => glyphs[Math.floor(Math.random() * glyphs.length)]);
+}
+
+function applyUiTranslations() {
+  const dict = uiDict[currentLang] || uiDict.uk;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+
+function restoreCleanTexts() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (cleanTexts.has(n)) n.nodeValue = cleanTexts.get(n);
+  }
+}
+
+function applyGarble() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (!n.parentElement || n.parentElement.closest("#settings,#ruConfirm,script,style")) continue;
+    if (!n.nodeValue.trim()) continue;
+    if (!cleanTexts.has(n)) cleanTexts.set(n, n.nodeValue);
+    n.nodeValue = garbleString(cleanTexts.get(n));
+  }
+}
+
+function renderAll() {
+  document.documentElement.lang = currentLang === "ru" ? "ru" : currentLang;
+  applyUiTranslations();
+  renderEco();
+  renderLeaders();
+  renderRatings();
+  renderLaws();
+  drawEvents();
+  renderCities();
+  renderFame();
+  restoreCleanTexts();
+  if (isGarbledRu) applyGarble();
+}
+
+function setLanguage(code) {
+  if (code === "ru") {
+    isGarbledRu = true;
+    currentLang = "ru";
+  } else {
+    isGarbledRu = false;
+    currentLang = code;
+  }
+  document.getElementById("langSel").value = currentLang;
+  renderAll();
+}
+
+/* ---------- Налаштування ---------- */
+document.getElementById("openSettings").onclick = () => document.getElementById("settings").classList.add("on");
+document.getElementById("closeSettings").onclick = () => document.getElementById("settings").classList.remove("on");
+document.getElementById("fsSel").onchange = e => document.documentElement.style.setProperty("--fs", e.target.value);
+document.getElementById("themeSel").onchange = e => {
+  if (e.target.value) document.documentElement.setAttribute("data-t", e.target.value);
+  else document.documentElement.removeAttribute("data-t");
+};
+
+document.getElementById("langSel").onchange = e => {
+  const chosen = e.target.value;
+  if (chosen === "ru") {
+    const fromLabel = langNames[currentLang] || currentLang;
+    document.getElementById("ruText").textContent = t("ru_q", isGarbledRu ? "uk" : currentLang).replace("{from}", fromLabel);
+    document.getElementById("ruConfirm").classList.add("on");
+    e.target.value = currentLang;
+  } else {
+    setLanguage(chosen);
+  }
+};
+
+document.getElementById("ruYes").onclick = () => {
+  document.getElementById("ruConfirm").classList.remove("on");
+  setLanguage("ru");
+};
+
+document.getElementById("ruNo").onclick = () => {
+  document.getElementById("ruConfirm").classList.remove("on");
+  document.getElementById("langSel").value = currentLang;
+};
+
+document.getElementById("refreshEvents").onclick = () => {
+  pickNewEvents();
+  restoreCleanTexts();
+  if (isGarbledRu) applyGarble();
+};
+
+/* ---------- Старт ---------- */
+renderAll();
+pickNewEvents();
+restoreCleanTexts();
+setInterval(tickEco, 10000);
+</script>
+</body>
+</html>
